@@ -566,8 +566,8 @@ html.tvt::view-transition-old(root),html.tvt::view-transition-new(root){animatio
 #v-case .chd .stage.xl.al-tall{aspect-ratio:16/10}
 #v-case .chd .stage.xl.al-tall .inner,#v-case .chd .stage.xl.al-tall img{height:100%}
 #v-case .chd .stage.xl.al-tall img{object-fit:cover;object-position:top}
-#v-case .kba.al-kba{display:flex!important;gap:24px;width:100%;max-width:none!important;margin:0!important;align-items:flex-start}
-#v-case .kba.al-kba>div{min-width:0}
+#v-case .kba.al-kba{display:flex!important;flex-direction:column;gap:32px;width:100%;max-width:none!important;margin:0!important}
+#v-case .kba.al-kba>div{min-width:0;width:100%;flex:none!important}
 @media(max-width:760px){#v-case .al-row{flex-direction:column;gap:24px}#v-case .al-row>figure.shot{flex:none!important;width:100%!important}#v-case .al-ph{gap:16px}#v-case .al-ph>figure.shot{width:calc((100% - 16px)/2)}#v-case .kba.al-kba{flex-direction:column}#v-case .kba.al-kba>div{flex:none!important;width:100%}}
 /* project cards everywhere: the screen fills the card, no inner box */
 .stage.img:not(.xl){padding:0!important;background:none!important;border-radius:16px;border:1px solid var(--line);place-items:stretch!important;aspect-ratio:16/10!important;overflow:hidden}
@@ -579,6 +579,8 @@ html.tvt::view-transition-old(root),html.tvt::view-transition-new(root){animatio
 .proof div{padding:24px 20px!important;border-left:1px solid var(--line)!important;border-top:0!important}
 .proof div:first-child{padding-left:0!important;border-left:0!important}
 @media(max-width:760px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))!important}.proof div{padding:18px 12px!important;border-left:0!important}.proof div:nth-child(even){padding-left:16px!important;border-left:1px solid var(--line)!important}.proof div:nth-child(n+3){border-top:1px solid var(--line)!important}.proof div:nth-child(odd){padding-left:0!important}}
+
+@media(max-width:760px){#v-case .al-row.al-m{flex-direction:row;flex-wrap:wrap;gap:16px}#v-case .al-row.al-m>figure.shot{width:calc((100% - 16px)/2)!important;flex:none!important}}
 
 .ix{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(32px,6vw,120px);align-items:start;padding-bottom:clamp(40px,5vw,64px)}
 .ix .kt{max-width:680px}.ix .kt p{margin:0 0 14px;line-height:1.6}.ix .kt .lbl{margin-top:22px;margin-bottom:8px}.ix .kt .lbl:first-child{margin-top:0}
@@ -981,31 +983,23 @@ const alignShots=root=>{
       info.forEach(x=>{x.f.classList.remove('al-nat','s-d');x.f.querySelector('.sf').style.aspectRatio=''});
       if(C.classList.contains('kba')){
         C.classList.add('al-kba');
-        const tall=info.some(x=>x.ar<0.75),wide=info.filter(x=>x.ar>=0.75);
-        info.forEach(x=>{const d=x.f.parentElement;
-          if(info.length>1&&tall){d.style.flex='1 1 0';if(x.ar<0.75&&wide.length){frame(x.f);x.f.querySelector('.sf').style.height=Math.round(((W-24)/2)/wide[0].ar)+'px'}}
-          else d.style.flex=(x.ar*100).toFixed(2)+' 1 0';
-          if(info.length==1&&W/x.ar>FH()+100){frame(x.f);x.f.querySelector('.sf').style.height=FH()+'px'}});
+        info.forEach(x=>{const d=x.f.parentElement;d.style.flex='';if(W/x.ar>FH()+100){frame(x.f);x.f.querySelector('.sf').style.height=FH()+'px'}});
         return}
       C.classList.add('al-col');
-      const rows=[];let cur=null,mob=null;
-      const flush=()=>{if(cur&&cur.items.length)rows.push(cur);cur=null};
+      const rows=[];let mob=null;
       info.forEach(x=>{
-        if(x.mob){flush();if(!mob){mob={t:'m',items:[]};rows.push(mob)}mob.items.push(x);return}
-        mob=null;
-        if(x.ar<0.62&&!x.f.classList.contains('s-p')||x.d){flush();rows.push({t:x.d&&x.ar>=0.62?'d':'f',items:[x]});return}
-        if(!cur)cur={t:'j',items:[]};
-        cur.items.push(x);
-        if(cur.items.reduce((a,y)=>a+y.ar,0)*H>=W)flush();
+        if(x.mob){if(!mob){mob={t:'m',items:[]};rows.push(mob)}mob.items.push(x);return}
+        mob=null;rows.push({t:'f',items:[x]});
       });
-      flush();
+      /* phone screens: split into rows of at most 4, as even as possible, each row filling the width */
+      for(let i=rows.length-1;i>=0;i--){const r=rows[i];if(r.t!='m'||r.items.length<=4)continue;const k=Math.ceil(r.items.length/4),per=Math.ceil(r.items.length/k),parts=[];for(let j=0;j<r.items.length;j+=per)parts.push({t:'m',items:r.items.slice(j,j+per)});rows.splice(i,1,...parts)}
+      let phH=0;
       rows.forEach(r=>{
-        const d=document.createElement('div');
-        if(r.t=='m'){d.className='al-ph';d.style.setProperty('--n',Math.min(4,Math.max(r.items.length,1)));if(r.items.length<4)d.classList.add('al-few')}
-        else{d.className='al-row'}
-        r.items.forEach(x=>{x.f.style.setProperty('--ar',(x.ar*100).toFixed(2));d.appendChild(x.f)});
-        const sum=r.items.reduce((a,y)=>a+y.ar,0),rowH=(W-24*(r.items.length-1))/sum;
-        if(r.t!='m'&&rowH>FH()+100){r.items.forEach(x=>{frame(x.f);x.f.querySelector('.sf').style.height=FH()+'px'})}
+        const d=document.createElement('div');d.className=r.t=='m'?'al-row al-m':'al-row';
+        r.items.forEach(x=>{x.f.style.setProperty('--ar','100');d.appendChild(x.f)});
+        const n=r.items.length,cellW=(W-24*(n-1))/n;
+        if(r.t=='m'){const h=Math.max(...r.items.map(x=>cellW/x.ar));if(!phH)phH=Math.min(h,FH()+300);if(h>phH+4)r.items.forEach(x=>{frame(x.f,false);x.f.querySelector('.sf').style.height=Math.round(phH)+'px'})}
+        else if(W/r.items[0].ar>FH()+100){frame(r.items[0].f);r.items[0].f.querySelector('.sf').style.height=FH()+'px'}
         C.appendChild(d);
       });
       [...C.children].forEach(ch=>{if(!ch.classList.contains('al-row')&&!ch.classList.contains('al-ph'))ch.remove()});
