@@ -1139,8 +1139,8 @@ const st=document.querySelector('.stmt');
 if(st&&!RM){let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=w;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(st)}
 
 /* count numbers up, e.g. "68 → 91", "3.6 → 4.4", "40%" */
-const count=el=>{if(RM||el.dataset.done)return;el.dataset.done=1;const src=el.textContent,nums=[];const tpl=src.replace(/\d+(\.\d+)?/g,m=>{nums.push(m);return '\u0000'});if(!nums.length)return;const t0=performance.now(),D=1400;
-  const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);let i=0;el.textContent=tpl.replace(/\u0000/g,()=>{const n=nums[i++],d=(n.split('.')[1]||'').length;return (parseFloat(n)*e).toFixed(d)});if(k<1)requestAnimationFrame(step);else el.textContent=src};requestAnimationFrame(step)};
+const count=el=>{if(RM||el.dataset.done)return;el.dataset.done=1;const src=el.textContent,nums=[];const tpl=src.replace(/\d+(\.\d+)?/g,m=>{nums.push(m);return '\u0000'});if(!nums.length)return;let t0=0;const D=1400;
+  const step=t=>{if(!t0)t0=t;const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);let i=0;el.textContent=tpl.replace(/\u0000/g,()=>{const n=nums[i++],d=(n.split('.')[1]||'').length;return (parseFloat(n)*e).toFixed(d)});if(k<1)requestAnimationFrame(step);else el.textContent=src};requestAnimationFrame(step);setTimeout(()=>{el.textContent=src},D+400)};
 
 /* reveal on scroll */
 const SEL='.frow,.proof>div,.hw>div,.dg,.sgrid,.shot,.lrow,.proj,.row,.clients .names,.two>*,.big,.pintro,.tabs,.ab>*,.blk,.cg>div,.chg>*,.stage.xl,.res>div,.next,.fcta';
