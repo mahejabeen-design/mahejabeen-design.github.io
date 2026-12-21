@@ -544,29 +544,38 @@ html.tvt::view-transition-old(root),html.tvt::view-transition-new(root){animatio
 .blk>.ct~.ct{grid-column:2}@media(min-width:761px){.fl:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.blk>.ct~.ct{grid-column:1}}
 @media(min-width:761px){.gal:has(>.shot:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sgrid>.shot.s-d:first-child:not(:last-child){grid-column:1/-1}.sgrid>.shot.s-d:first-child .sf{aspect-ratio:auto!important}.sgrid>.shot.s-d:first-child .sf img{height:auto}
-#v-case .blk>.sgrid{grid-column:1/-1;width:100%;justify-self:center;margin-top:8px}
-#v-case .sgrid,#v-case .gal,#v-case .kba,#v-case .al-g{margin-left:auto;margin-right:auto;gap:24px;align-items:start}
-#v-case .al-split{display:flex!important;flex-direction:column;gap:32px}
-#v-case .al-g{display:grid;width:100%}
-#v-case .kba{width:100%}
-#v-case .chd .stage.xl{aspect-ratio:auto;padding:0;background:none;border-radius:16px;border:1px solid var(--line);overflow:hidden;margin-left:auto;margin-right:auto}
-#v-case .chd .stage.xl .inner{transform:none}
-#v-case .chd .stage.xl img{border-radius:0;box-shadow:none}
-#v-case .shot{grid-column:auto}
-#v-case .shot .sf{background:none;padding:0;border-radius:16px;border:1px solid var(--line);overflow:hidden;max-height:none;aspect-ratio:auto}
-#v-case .shot img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:0;box-shadow:none}
+/* case pages: images span the text column, left and right edges aligned */
+#v-case .blk>.sgrid{grid-column:1/-1;width:100%;margin-top:8px}
+#v-case .sgrid.al-col,#v-case .gal.al-col,#v-case .kba.al-col{display:flex!important;flex-direction:column;gap:32px;width:100%;max-width:none!important;margin-left:0!important;margin-right:0!important}
+#v-case .al-row{display:flex;gap:24px;align-items:flex-start;width:100%}
+#v-case .al-row>figure.shot{flex:var(--ar) 1 0;min-width:0;margin:0;grid-column:auto}
+#v-case .al-ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start;width:100%}
+#v-case .al-ph>figure.shot{margin:0;grid-column:auto}
+#v-case .shot .sf{background:none!important;padding:0!important;border:0!important;border-radius:12px;overflow:hidden;max-height:none!important;aspect-ratio:auto!important;box-shadow:none!important}
+#v-case .shot img{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:fill;border-radius:0;box-shadow:none;margin:0}
 #v-case .shot:hover img{transform:none}
-#v-case .shot.al-nat .sf{aspect-ratio:auto!important}
-#v-case .shot.al-nat img{height:auto}
-#v-case .shot.al-nat{grid-column:1/-1;justify-self:center;width:100%}
-#v-case .shot.al-ph .sf{border:0}
-#v-case .shot.al-ph img{object-fit:contain}
-@media(max-width:760px){#v-case .sgrid,#v-case .gal,#v-case .kba.two,#v-case .al-g{grid-template-columns:minmax(0,1fr)!important}}
+#v-case .shot,#v-case .shot *{outline:none!important}
+#v-case .chd .stage.xl{aspect-ratio:auto;padding:0;background:none;border-radius:12px;border:0;overflow:hidden;max-width:none;width:100%;margin-left:0;margin-right:auto}
+#v-case .chd .stage.xl .inner{transform:none;width:100%}
+#v-case .chd .stage.xl img{border-radius:0;box-shadow:none;width:100%;height:auto}
 #v-case .chd .stage.xl.al-tall{aspect-ratio:16/10}
 #v-case .chd .stage.xl.al-tall .inner,#v-case .chd .stage.xl.al-tall img{height:100%}
 #v-case .chd .stage.xl.al-tall img{object-fit:cover;object-position:top}
-#v-case .al-odd>figure.shot:last-child{grid-column:1/-1;justify-self:center;width:calc((100% - 24px)/2)}
-@media(max-width:760px){#v-case .al-odd>figure.shot:last-child{width:100%}}
+@media(max-width:760px){#v-case .al-row{flex-direction:column;gap:24px}#v-case .al-row>figure.shot{flex:none;width:100%}#v-case .al-ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+/* project cards everywhere: the screen fills the card, no inner box */
+.stage.img:not(.xl){padding:0!important;background:none!important;border-radius:16px;border:1px solid var(--line);place-items:stretch!important;aspect-ratio:16/10!important;overflow:hidden}
+.stage.img:not(.xl) .inner{align-self:stretch!important;height:100%;width:100%}
+.stage.img:not(.xl) img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:0!important;box-shadow:none!important}
+/* stats row: four equal columns across the full width */
+.proof{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.proof div{padding:24px 20px!important;border-left:1px solid var(--line)!important;border-top:0!important}
+.proof div:first-child{padding-left:0!important;border-left:0!important}
+@media(max-width:760px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))!important}.proof div{padding:18px 12px!important;border-left:0!important}.proof div:nth-child(even){padding-left:16px!important;border-left:1px solid var(--line)!important}.proof div:nth-child(n+3){border-top:1px solid var(--line)!important}.proof div:nth-child(odd){padding-left:0!important}}
+#v-case .kba.al-kba{display:flex!important;gap:24px;width:100%;max-width:none!important;margin:0!important;align-items:flex-start}
+#v-case .kba.al-kba>div{min-width:0}
+@media(max-width:760px){#v-case .kba.al-kba{flex-direction:column}#v-case .kba.al-kba>div{flex:none!important;width:100%}}
+@media(max-width:760px){#v-case .al-ph.al-tp{grid-template-columns:minmax(0,1fr)!important}}
+.next .stage.img:not(.xl){aspect-ratio:21/8!important}
 
 .ix{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(32px,6vw,120px);align-items:start;padding-bottom:clamp(40px,5vw,64px)}
 .ix .kt{max-width:680px}.ix .kt p{margin:0 0 14px;line-height:1.6}.ix .kt .lbl{margin-top:22px;margin-bottom:8px}.ix .kt .lbl:first-child{margin-top:0}
@@ -849,14 +858,14 @@ avishkaar:[["avishkaar-1.webp","Company overview with rating and SEC filings","w
 modo:[["modo-1.webp","Home: three steps to start, and every evaluation run at a glance","w"],["modo-2.webp","New evaluation: pick the LLMs to compare and upload a dataset","t"],["modo-3.webp","Evaluation results: scores for each model","t"],["modo-4.webp","Sign in","w"],["modo-mood.webp","Moodboard: reference dashboards collected before designing","d"],["modo-board.webp","Working board: style guide, moodboard, homepage directions and graph explorations","d"]],
 "om-sanatani":[["om-0.webp","Two key screens: home and members near you","w"],["om-1.webp","Style guide: logo, colours, type and components","w"],["om-2.webp","Home: today's events, memories and local events","p"],["om-3.webp","Find community members near you on a map","p"]],
 "whitestone":[["white-0.webp","Homepage hero","w"],["white-1.webp","Final homepage","t"],["white-2.webp","Style guide and UI kit","t"],["white-3.webp","Homepage wireframe, each section marked done","t"]],
-learncab:[["learncab-0.webp","Mobile app: onboarding, course home and chapters","w"],["learncab-1.webp","Onboarding","p"],["learncab-2.webp","Course home: papers for CA Final","p"],["learncab-3.webp","Chapter list","p"],["learncab-4.webp","Web banner: courses for CA, CS and CMA","c"],["learncab-5.webp","Social post: course launch","c"],["learncab-6.webp","Instagram story: live class","p"]],
+learncab:[["learncab-0.webp","Mobile app: onboarding, course home and chapter list","w"],["learncab-4.webp","Web banner: courses for CA, CS and CMA","c"],["learncab-5.webp","Social post: course launch","c"],["learncab-6.webp","Instagram story: live class","p"]],
 quantilus:[["q-research.webp","Competitor audit: how other companies position their AI services","w"],["q-wireframes.webp","Homepage wireframe","t"],["q-logo.webp","Logo iterations in different colours","t"],["q-style.webp","Style guide: typography, colours, icons, components, images, layout and logo","d"],["q-home.webp","Final homepage","t"]],
 "teachers-table":[["teachers-1.webp","Learning guides","w"],["teachers-2.webp","Content builder: searching resources","w"],["teachers-3.webp","Chats: groups, direct messages and channels","w"],["teachers-4.webp","Resources home with new courses","t"],["teachers-5.webp","Mobile landing page","t"],["teachers-sk1.webp","Sketch: who are you? Teacher, school, district or admin","w"],["teachers-sk2.webp","Sketch: resources home","w"],["teachers-sk3.webp","Sketch: resource detail","w"],["teachers-sk4.webp","Sketch: community tables","w"],["teachers-sk5.webp","Sketch: chat","w"],["ttt-live.webp","Live homepage, theteacherstable.org","w"]],
 playgrid:[["playgrid-1.webp","Player analytics","w"],["playgrid-roles.webp","The role-based views I proposed: what each role needs to do, and which screens serve it","d"],["playgrid-2.webp","Tournament overview","t"],["playgrid-3.webp","Fixtures: round setup and scheduling","t"],["playgrid-4.webp","Admin: tournament overview (table tennis)","t"],["playgrid-5.webp","Tournaments","w"],["playgrid-6.webp","Match control console: setup","w"],["playgrid-7.webp","Match control console: live scoring","w"],["playgrid-8.webp","Match control console: commentary","w"],["playgrid-9.webp","Spectator website on desktop: live and upcoming matches, results, points table and news","t"],["playgrid-draft.webp","My first draft: the cricket spectator website, generated in Figma Make from my concept","t"],["pg-m-home.webp","Home: live match, standings and teams","m"],["pg-m-live.webp","Live match: this over, batters at the crease and commentary","m"],["pg-m-table.webp","Points table","m"],["pg-m-matches.webp","Matches: upcoming and completed, with scorecards","m"],["pg-m-scorecard.webp","Match scorecard: both innings, bowling and player of the match","m"],["pg-m-stats.webp","Stats: tournament MVP, top run scorers and wicket takers","m"],["pg-m-upcoming.webp","Upcoming match: line-ups before play starts","m"]]
 };
 
 const KEY={
-learncab:{a:1,thinking:"I did a competitive analysis of other learning platforms and thought about how learning could be made visually appealing for CA, CS and CMA students.",problem:"Too many new students dropped off during onboarding.",decision:"Make learning visual and easy to start, beginning with onboarding.",why:"The new flow contributed to a 35% drop in onboarding drop-off, measured by the LearnCab marketing team in Google Analytics."},
+learncab:{thinking:"I did a competitive analysis of other learning platforms and thought about how learning could be made visually appealing for CA, CS and CMA students.",problem:"Too many new students dropped off during onboarding.",decision:"Make learning visual and easy to start, beginning with onboarding.",why:"The new flow contributed to a 35% drop in onboarding drop-off, measured by the LearnCab marketing team in Google Analytics."},
 abb:{a:0,b:2,lb:"Rejected direction",la:"Final",thinking:"The client did not like my first design: it felt empty and needed scrolling. In the second meeting I understood what they were looking for. Admins had to look through huge amounts of data with no filter options, and the important information sat somewhere further down the page.",problem:"Admins pieced data together across disconnected modules, and scrolled to reach what they needed many times a day.",decision:"Every critical KPI, graph and operational figure in one viewport, with no scrolling.",why:"For HR and operations I put gauges with the key figures in the header and moved to a bento grid, so the most-used data sits above the fold. The client was impressed and came back to me for the finance module."},
 avishkaar:{a:6,b:5,lb:"Rejected direction",la:"Final",thinking:"If analysts do not trust the source, they will not act on the insight. Making the product simpler for beginners would have failed the real users: it had to be clear to experts, not simple for novices. So trust had to come from transparency, not from a polished look.",problem:"Investment analysts will not act on an AI answer they cannot check.",decision:"Every AI answer shows where it came from and how confident it is.",why:"The AI is a co-pilot, not an oracle: the analyst stays responsible for the decision. I reviewed the designs with the client's product owner every day."},
 onedine:{a:1,thinking:"A mistake in the diner app is an inconvenience. A mistake on the kitchen display during Friday service affects every table. That gap in stakes meant each product needed its own brief, while one design system kept the four connected.",problem:"The old platform treated four very different products as one interface. A diner has ten minutes and a phone; a kitchen on Friday night has ten seconds and a wall screen.",decision:"Design each product for its own place of use, on one shared design system.",why:"OneDine first came to us for a redesign. When I started, the client really appreciated the approach, so we used it to design all 4 products. The kitchen display got high contrast and urgency-first ordering with no scrolling. The client appreciated it and said their stakeholders really liked it."},
@@ -865,7 +874,7 @@ playgrid:{a:10,thinking:"The draft had not thought about how each role uses the 
 };
 const MAIN=["abb","avishkaar","onedine","teachers-table","playgrid","learncab"];
 /* Embedded project screens so this single file works on its own */
-const IMGDATA={"abb-1.webp": "img/d1e9cd126f.webp", "abb-2.webp": "img/23ad2b4362.webp", "avishkaar-1.webp": "img/db354aeb42.webp", "avishkaar-2.webp": "img/3f9d25100c.webp", "avishkaar-3.webp": "img/8029d02f7c.webp", "avishkaar-4.webp": "img/8ee2f4bda8.webp", "avishkaar-5.webp": "img/f30f71b847.webp", "onedine-1.webp": "img/a8086364d5.webp", "onedine-10.webp": "img/f938942be7.webp", "onedine-11.webp": "img/cc4ebb21e0.webp", "onedine-12.webp": "img/9b8949675d.webp", "onedine-13.webp": "img/6b03736479.webp", "onedine-2.webp": "img/118f49732c.webp", "onedine-3.webp": "img/0ab7e34460.webp", "onedine-4.webp": "img/30e7fdc659.webp", "onedine-5.webp": "img/1a0df341c0.webp", "onedine-6.webp": "img/e74028fdb5.webp", "onedine-7.webp": "img/47dd9580c2.webp", "onedine-8.webp": "img/23fbf81d7c.webp", "onedine-9.webp": "img/c8efb7fe2c.webp", "playgrid-1.webp": "img/1bebe2a190.webp", "playgrid-2.webp": "img/9df62676e4.webp", "playgrid-3.webp": "img/a4eb0f0230.webp", "playgrid-4.webp": "img/5b86337905.webp", "playgrid-5.webp": "img/0bec8df4e7.webp", "playgrid-6.webp": "img/573bc39fa9.webp", "playgrid-7.webp": "img/fc91680017.webp", "playgrid-8.webp": "img/df7311d939.webp", "playgrid-9.webp": "img/b15a9106d9.webp", "teachers-1.webp": "img/882a4605ca.webp", "teachers-2.webp": "img/88cc65d6ad.webp", "teachers-3.webp": "img/7bec56ed88.webp", "teachers-4.webp": "img/3b11627081.webp", "teachers-5.webp": "img/83ca235e63.webp", "white-2.webp": "img/e5448598d4.webp", "q-wireframes.webp": "img/c5e7de53b7.webp", "od-kds-expo.webp": "img/fa766d84e8.webp", "av-search.webp": "img/c1794ede12.webp", "pg-m-home.webp": "img/54aeb69a35.webp", "od-tweb-mod.webp": "img/ad1ca13b48.webp", "learncab-5.webp": "img/d0d162c076.webp", "av-chat-panel.webp": "img/f336b5db0f.webp", "learncab-1.webp": "img/9a8a7977b6.webp", "modo-mood.webp": "img/51c0f91adb.webp", "od-tweb-port.webp": "img/cd5d14444f.webp", "abb-rej.webp": "img/a483881b02.webp", "od-findings.webp": "img/c156dfab92.webp", "teachers-sk3.webp": "img/69adbc64e6.webp", "abb-mock-tv.webp": "img/b3849179e6.webp", "q-home.webp": "img/1ff752bf5e.webp", "od-mod-2.webp": "img/d45d4b4e32.webp", "od-kds-prep.webp": "img/3e995ebd11.webp", "learncab-4.webp": "img/192b29ea63.webp", "av-chat-graph.webp": "img/5e517a4c7d.webp", "od-kds-build.webp": "img/ee8354eabb.webp", "om-1.webp": "img/a1a73e97c7.webp", "learncab-0.webp": "img/fa1c78305a.webp", "pg-m-table.webp": "img/16acecaee2.webp", "playgrid-roles.webp": "img/95aff5f61b.webp", "q-logo.webp": "img/aab3870d64.webp", "pg-m-matches.webp": "img/b74d1d3e9b.webp", "white-0.webp": "img/1e7acd7269.webp", "av-rating.webp": "img/526766b88d.webp", "teachers-sk2.webp": "img/72f1bd3db9.webp", "q-style.webp": "img/626b360567.webp", "pg-m-upcoming.webp": "img/0c0550cfdd.webp", "od-mod-3.webp": "img/f9680620d1.webp", "pg-m-scorecard.webp": "img/a7a20e90d1.webp", "avishkaar-rej.webp": "img/635bbcf9ad.webp", "modo-4.webp": "img/837ff74c4e.webp", "modo-3.webp": "img/bc3bff732a.webp", "modo-2.webp": "img/fdd18f76ce.webp", "teachers-sk1.webp": "img/d735ffffe6.webp", "learncab-2.webp": "img/e8165bfb94.webp", "od-mod-1.webp": "img/80d0d3d94a.webp", "pg-m-stats.webp": "img/c4be2eded9.webp", "white-3.webp": "img/ff0ac85665.webp", "om-3.webp": "img/3a71bc2e51.webp", "abb-compare.webp": "img/59fd4b85d8.webp", "modo-board.webp": "img/16e20c804d.webp", "pg-m-live.webp": "img/b8f48c2758.webp", "teachers-sk4.webp": "img/4fe65e7e20.webp", "abb-mock-laptop.webp": "img/7d4fb1b2fc.webp", "od-tweb-land.webp": "img/428fe4a7e9.webp", "om-2.webp": "img/8e70091330.webp", "white-1.webp": "img/ee009e5a46.webp", "playgrid-draft.webp": "img/00a0136915.webp", "modo-1.webp": "img/f12aca973f.webp", "ttt-live.webp": "img/7c80d59061.webp", "learncab-6.webp": "img/cbd5148e47.webp", "om-0.webp": "img/175942b2a5.webp", "teachers-sk5.webp": "img/afeab096df.webp", "q-research.webp": "img/118a267f0a.webp", "od-research.webp": "img/9f18c0a56f.webp", "learncab-3.webp": "img/6698f93c9d.webp"};
+const IMGDATA={"abb-1.webp": "img/d1e9cd126f.webp", "abb-2.webp": "img/23ad2b4362.webp", "avishkaar-1.webp": "img/db354aeb42.webp", "avishkaar-2.webp": "img/3f9d25100c.webp", "avishkaar-3.webp": "img/8029d02f7c.webp", "avishkaar-4.webp": "img/8ee2f4bda8.webp", "avishkaar-5.webp": "img/f30f71b847.webp", "onedine-1.webp": "img/a8086364d5.webp", "onedine-10.webp": "img/f938942be7.webp", "onedine-11.webp": "img/cc4ebb21e0.webp", "onedine-12.webp": "img/9b8949675d.webp", "onedine-13.webp": "img/6b03736479.webp", "onedine-2.webp": "img/118f49732c.webp", "onedine-3.webp": "img/0ab7e34460.webp", "onedine-4.webp": "img/30e7fdc659.webp", "onedine-5.webp": "img/1a0df341c0.webp", "onedine-6.webp": "img/e74028fdb5.webp", "onedine-7.webp": "img/47dd9580c2.webp", "onedine-8.webp": "img/23fbf81d7c.webp", "onedine-9.webp": "img/c8efb7fe2c.webp", "playgrid-1.webp": "img/1bebe2a190.webp", "playgrid-2.webp": "img/9df62676e4.webp", "playgrid-3.webp": "img/a4eb0f0230.webp", "playgrid-4.webp": "img/5b86337905.webp", "playgrid-5.webp": "img/0bec8df4e7.webp", "playgrid-6.webp": "img/573bc39fa9.webp", "playgrid-7.webp": "img/fc91680017.webp", "playgrid-8.webp": "img/df7311d939.webp", "playgrid-9.webp": "img/b15a9106d9.webp", "teachers-1.webp": "img/882a4605ca.webp", "teachers-2.webp": "img/88cc65d6ad.webp", "teachers-3.webp": "img/7bec56ed88.webp", "teachers-4.webp": "img/3b11627081.webp", "teachers-5.webp": "img/83ca235e63.webp", "white-2.webp": "img/e5448598d4.webp", "q-wireframes.webp": "img/c5e7de53b7.webp", "od-kds-expo.webp": "img/fa766d84e8.webp", "av-search.webp": "img/c1794ede12.webp", "pg-m-home.webp": "img/54aeb69a35.webp", "od-tweb-mod.webp": "img/ad1ca13b48.webp", "learncab-5.webp": "img/d0d162c076.webp", "av-chat-panel.webp": "img/f336b5db0f.webp", "learncab-1.webp": "img/9a8a7977b6.webp", "modo-mood.webp": "img/51c0f91adb.webp", "od-tweb-port.webp": "img/cd5d14444f.webp", "abb-rej.webp": "img/a483881b02.webp", "od-findings.webp": "img/c156dfab92.webp", "teachers-sk3.webp": "img/69adbc64e6.webp", "abb-mock-tv.webp": "img/b3849179e6.webp", "q-home.webp": "img/1ff752bf5e.webp", "od-mod-2.webp": "img/d45d4b4e32.webp", "od-kds-prep.webp": "img/3e995ebd11.webp", "learncab-4.webp": "img/192b29ea63.webp", "av-chat-graph.webp": "img/5e517a4c7d.webp", "od-kds-build.webp": "img/ee8354eabb.webp", "om-1.webp": "img/a1a73e97c7.webp", "learncab-0.webp": "img/3adccc0e5a.webp", "pg-m-table.webp": "img/16acecaee2.webp", "playgrid-roles.webp": "img/95aff5f61b.webp", "q-logo.webp": "img/aab3870d64.webp", "pg-m-matches.webp": "img/b74d1d3e9b.webp", "white-0.webp": "img/1e7acd7269.webp", "av-rating.webp": "img/526766b88d.webp", "teachers-sk2.webp": "img/72f1bd3db9.webp", "q-style.webp": "img/626b360567.webp", "pg-m-upcoming.webp": "img/0c0550cfdd.webp", "od-mod-3.webp": "img/f9680620d1.webp", "pg-m-scorecard.webp": "img/a7a20e90d1.webp", "avishkaar-rej.webp": "img/635bbcf9ad.webp", "modo-4.webp": "img/837ff74c4e.webp", "modo-3.webp": "img/bc3bff732a.webp", "modo-2.webp": "img/fdd18f76ce.webp", "teachers-sk1.webp": "img/d735ffffe6.webp", "learncab-2.webp": "img/e8165bfb94.webp", "od-mod-1.webp": "img/80d0d3d94a.webp", "pg-m-stats.webp": "img/c4be2eded9.webp", "white-3.webp": "img/ff0ac85665.webp", "om-3.webp": "img/3a71bc2e51.webp", "abb-compare.webp": "img/59fd4b85d8.webp", "modo-board.webp": "img/16e20c804d.webp", "pg-m-live.webp": "img/b8f48c2758.webp", "teachers-sk4.webp": "img/4fe65e7e20.webp", "abb-mock-laptop.webp": "img/7d4fb1b2fc.webp", "od-tweb-land.webp": "img/428fe4a7e9.webp", "om-2.webp": "img/8e70091330.webp", "white-1.webp": "img/ee009e5a46.webp", "playgrid-draft.webp": "img/00a0136915.webp", "modo-1.webp": "img/f12aca973f.webp", "ttt-live.webp": "img/7c80d59061.webp", "learncab-6.webp": "img/cbd5148e47.webp", "om-0.webp": "img/175942b2a5.webp", "teachers-sk5.webp": "img/afeab096df.webp", "q-research.webp": "img/118a267f0a.webp", "od-research.webp": "img/9f18c0a56f.webp", "learncab-3.webp": "img/6698f93c9d.webp"};
 const IMGSRC=f=>IMGDATA[f]||("assets/work/"+f);
 </script>
 <script>
@@ -949,39 +958,40 @@ const plate=(p,cls)=>`<a class="proj ${cls}" href="#work-${p.id}" data-id="${p.i
 $('featured').innerHTML=FEATURED.map(id=>{const p=byId(id),c=p.card||{};return `<a class="frow" href="#work-${p.id}" data-id="${p.id}">${cover(p)}<div class="ftx"><p class="flab">${p.n} · ${c.label||p.ind}</p><h3>${c.title||p.tag}</h3><p class="fdesc">${c.desc||''}</p><p class="fmeta"><span>Role: ${p.role||'UX Lead'}</span><span>Duration: ${p.dur}</span></p><span class="ul">Read case study</span></div></a>`}).join('');
 $('index').innerHTML=order.filter(p=>!FEATURED.includes(p.id)).sort((a,b)=>parseInt(String(b.year).slice(-4))-parseInt(String(a.year).slice(-4))).map(p=>`<a class="row" href="#work-${p.id}" data-id="${p.id}"><span class="y">${p.year||"—"}</span><span class="nm">${p.n}</span><span class="ds">${p.ind}</span><span class="rl">${p.cat}</span><span class="ar" aria-hidden="true">↗</span></a>`).join('');
 
-/* ---- image alignment only: screens as they are, no backgrounds, never wider than half their pixel width ---- */
+/* ---- image alignment: every screen lines up with the text column (same left and right edges), no boxes, no cropping ---- */
 const alignShots=root=>{
   const ready=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})});
-  const wide=matchMedia('(min-width:761px)').matches;
   const hero=root.querySelector('.chd .stage.xl');
-  if(hero){const im=hero.querySelector('img');if(im)ready(im).then(()=>{const tall=im.naturalHeight/im.naturalWidth>1.6;hero.style.maxWidth=Math.round(Math.min(im.naturalWidth/2,1240))+'px';if(tall){hero.classList.add('al-tall')}})}
-  /* lay out one group of figures: a single screen at its natural shape, or an even grid with one shared shape */
-  const lay=(C,info)=>{
-    if(info.length==1){const x=info[0];x.f.classList.add('al-nat');C.style.gridTemplateColumns='minmax(0,1fr)';C.style.maxWidth=Math.round(x.ph?Math.min(x.w/2,420):x.w/2)+'px';return}
-    const ph=info.every(x=>x.ph);
-    const cols=wide?(ph?Math.min(info.length,4):2):1;
-    C.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;C.classList.toggle('al-odd',cols>1&&info.length%cols==1);
-    const ar=Math.max(...info.map(x=>x.ar));
-    info.forEach(x=>{x.f.querySelector('.sf').style.aspectRatio=ar});
-    const gap=24,cell=Math.min(...info.map(x=>x.w/2));
-    C.style.maxWidth=Math.round(cell*cols+gap*(cols-1))+'px';
-  };
+  if(hero){const im=hero.querySelector('img');if(im)ready(im).then(()=>{const tall=im.naturalHeight/im.naturalWidth>1.6;if(tall)hero.classList.add('al-tall');else hero.style.maxWidth=im.naturalWidth<900?im.naturalWidth+'px':''})}
   root.querySelectorAll('.sgrid,.gal,.kba').forEach(C=>{
+    if(C.dataset.al)return;C.dataset.al=1;
     const figs=[...C.querySelectorAll('figure.shot')];if(!figs.length)return;
+    figs.forEach(f=>f.classList.remove('xtra'));
+    const more=C.parentNode&&C.parentNode.querySelector(':scope>.more');if(more)more.remove();
     const ims=figs.map(f=>f.querySelector('img'));
     Promise.all(ims.map(ready)).then(()=>{
-      const info=figs.map((f,i)=>{const w=ims[i].naturalWidth||1200,h=ims[i].naturalHeight||900;return{f,w,h,ar:w/h,d:f.classList.contains('s-d'),ph:h/w>1.6}});
-      const dia=info.filter(x=>x.d),scr=info.filter(x=>!x.d&&!x.ph),pho=info.filter(x=>!x.d&&x.ph);
-      const groups=[dia.length?dia:null,scr.length?scr:null,pho.length?pho:null].filter(Boolean);
-      if((groups.length==1&&!dia.length)||C.classList.contains('kba')){info.forEach(x=>x.f.classList.remove('s-d'));lay(C,info);return}
-      /* mixed: diagrams, desktop screens and phone screens each get their own aligned row */
-      C.classList.add('al-split');C.style.maxWidth='none';
-      const more=C.parentNode.querySelector('.more');
-      groups.forEach(g=>{
-        if(g===dia){g.forEach(x=>{const d=document.createElement('div');d.className='al-g';C.appendChild(d);d.appendChild(x.f);x.f.classList.add('al-nat');d.style.maxWidth=Math.round(x.w/2)+'px'});return}
-        const d=document.createElement('div');d.className='al-g';C.appendChild(d);g.forEach(x=>d.appendChild(x.f));lay(d,g);
+      const info=figs.map((f,i)=>{const w=ims[i].naturalWidth||1600,h=ims[i].naturalHeight||1000;return{f,w,h,ar:w/h,d:f.classList.contains('s-d'),ph:h/w>1.6}});
+      if(C.classList.contains('kba')){C.classList.add('al-kba');info.forEach(x=>{const d=x.f.parentElement;d.style.flex=x.ar.toFixed(4)+' 1 0';x.f.classList.remove('al-nat','s-d');x.f.querySelector('.sf').style.aspectRatio='';if(info.length==1&&x.w<1000)d.style.maxWidth=x.w+'px'});return}
+      C.classList.add('al-col');
+      /* walk in order: phones together in a 4-column grid, other screens two to a row, boards and diagrams one to a row */
+      const rows=[];let cur=null,phRow=null,tpRow=null;
+      info.forEach(x=>{
+        const tall=x.h/x.w>1.6;
+        if(tall&&x.w<1000){if(!phRow){phRow={t:'ph',items:[]};rows.push(phRow)}phRow.items.push(x);return}
+        if(tall){if(!tpRow){tpRow={t:'tp',items:[]};rows.push(tpRow)}tpRow.items.push(x);return}
+        const t=(x.d&&!C.classList.contains('kba'))?'d':'s';const max=t=='s'?2:1;
+        if(!cur||cur.t!=t||cur.items.length>=max){cur={t,items:[]};rows.push(cur)}
+        cur.items.push(x);
       });
-      [...C.children].forEach(ch=>{if(!ch.classList.contains('al-g')&&!ch.querySelector('figure'))ch.remove()});
+      rows.forEach(r=>{
+        const d=document.createElement('div');
+        d.className=r.t=='ph'?'al-ph':r.t=='tp'?'al-ph al-tp':'al-row';if(r.t=='tp')d.style.gridTemplateColumns=`repeat(${Math.min(r.items.length,3)},minmax(0,1fr))`;
+        r.items.forEach(x=>{x.f.classList.remove('al-nat','s-d');x.f.style.setProperty('--ar',x.ar.toFixed(4));x.f.querySelector('.sf').style.aspectRatio='';d.appendChild(x.f)});
+        /* a single low-resolution screen keeps its own size, starting at the left edge */
+        if(r.t!='ph'&&r.t!='tp'&&r.items.length==1&&r.items[0].w<1000)d.style.maxWidth=r.items[0].w+'px';
+        C.appendChild(d);
+      });
+      [...C.children].forEach(ch=>{if(!ch.classList.contains('al-row')&&!ch.classList.contains('al-ph'))ch.remove()});
     });
   });
 };
@@ -1018,7 +1028,7 @@ const renderCase=p=>{
   /* older format: "What I did" groups plus a screens gallery */
   const solOld=p.sol?`<section class="blk"><h2 class="lbl">What I did</h2><div class="ct${p.sol.length>1?' sol':''}">${p.sol.map(g=>`<div>${p.sol.length>1?`<h3>${g[0]}</h3>`:''}${ul(g[1])}</div>`).join('')}</div>${p.feats?`<div class="ct"><h3>Key UX solutions</h3><div class="fl">${p.feats.slice(0,3).map(f=>`<div><b>${f[0]}</b><p>${f[1]}</p></div>`).join('')}</div></div>`:''}</section>`:'';
   const K=KEY[p.id];
-  const keyb=K?`<section class="wrap keyd"><div class="kba ${K.b!=null?'two':''}">${K.b!=null?`<div><p class="lbl">${K.lb||"Before"}</p>${fig(K.b)}</div>`:''}<div>${K.b!=null?`<p class="lbl">${K.la||"After"}</p>`:''}${fig(K.a)}</div></div></section>`:'';
+  const keyb=K&&K.a!=null?`<section class="wrap keyd"><div class="kba ${K.b!=null?'two':''}">${K.b!=null?`<div><p class="lbl">${K.lb||"Before"}</p>${fig(K.b)}</div>`:''}<div>${K.b!=null?`<p class="lbl">${K.la||"After"}</p>`:''}${fig(K.a)}</div></div></section>`:'';
   const ci=p.cover||0;
   const used=new Set([...((p.pre&&p.pre.shots)||[]),...(K?[K.a,K.b].filter(x=>x!=null):[])]);const rest=shots.map((s,k)=>k).filter(k=>(k!=ci||(shots[ci]&&shots[ci][2]=='t'))&&!used.has(k));
   const gallery=!p.secs&&rest.length?`<section class="blk wide"><h2 class="lbl">Screens</h2><div class="gal">${rest.map((k,j)=>fig(k).replace('class="shot ',`class="shot ${j>5?'xtra ':''}`)).join('')}</div>${rest.length>6?`<button class="more" type="button" id="gmore">Show all ${rest.length} screens</button>`:''}</section>`:'';
@@ -1070,6 +1080,7 @@ const hdrEl=$('hdr');addEventListener('scroll',()=>hdrEl.classList.toggle('sc',s
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
 
 /* ---- router ---- */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 const VIEWS=["home","work","about","contact"];
 const navs=[...document.querySelectorAll('#nav a')];
 const render=()=>{
