@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo privacy helper (concept demo) · Mahe Jabeen</title>
+<style>
+:root{--ink:#16141a;--mut:#5d5a66;--line:#e4e2ea;--bg:#fafafb;--acc:#5b3df5;--acc-ink:#4a2fd6;--ok:#16794a;--warn:#a15c00;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+a{color:var(--acc-ink)}
+.back{font-size:14px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:18px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--mut);font-size:17px;max-width:62ch;margin:0 0 22px}
+.notice{border-left:3px solid var(--acc);background:#f1eefe;padding:14px 16px;border-radius:6px;font-size:14.5px;margin-bottom:28px}
+.notice b{display:block;margin-bottom:4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+.step{font-size:13px;color:var(--acc-ink);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+h2{font-size:20px;margin:0 0 14px}
+.drop{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.preview{width:160px;height:120px;border-radius:10px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mut);font-size:13px;overflow:hidden;background:#f4f3f7}
+.preview img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.btn:focus-visible,label:focus-within{outline:3px solid #b9adff;outline-offset:2px}
+.btn.ghost{background:#fff;color:var(--acc-ink);border:1px solid var(--line)}
+.small{font-size:13px;color:var(--mut)}
+fieldset{border:0;margin:0;padding:0}
+.q{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.q:first-of-type{border-top:0}
+.q input{margin-top:4px;width:18px;height:18px;accent-color:var(--acc)}
+.q span b{display:block;font-weight:600}
+.q span small{color:var(--mut)}
+.aud{display:flex;flex-wrap:wrap;gap:10px}
+.aud label{border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:15px}
+.aud input{accent-color:var(--acc);margin-right:6px}
+#result{display:none}
+.verdict{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;margin-bottom:8px}
+.pill{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;color:#fff}
+.reasons{margin:10px 0 0;padding-left:20px}
+.reasons li{margin:4px 0}
+.tips{margin-top:14px;font-size:15px}
+footer{margin-top:36px;font-size:13.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../college/#about">← Back to portfolio</a>
+  <h1>Photo privacy helper</h1>
+  <p class="lead">Before you post a photo on a social network, this helper suggests who should see it, and tells you why.</p>
+
+  <div class="notice">
+    <b>What this is</b>
+    A small concept demo, built in 2026 with AI help, of the idea behind my final year Computer Science project: <em>Privacy Policy Inference of User-Uploaded Images on Social Networking Sites</em>. That was a team project I led, and it won the Best Engineering Project Award 2015–16 at KNS Institute of Technology. This is <b style="display:inline">not</b> the original 2016 code. The original idea inferred privacy settings from the image itself. This demo uses a few simple questions instead.
+  </div>
+
+  <section class="card" aria-labelledby="s1">
+    <p class="step">Step 1</p>
+    <h2 id="s1">Choose a photo (optional)</h2>
+    <div class="drop">
+      <div class="preview" id="preview">No photo yet</div>
+      <div>
+        <label class="btn ghost" for="file">Choose photo</label>
+        <input id="file" type="file" accept="image/*" hidden>
+        <p class="small">Your photo stays on your device. Nothing is uploaded or saved.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <p class="step">Step 2</p>
+    <h2 id="s2">What is in the photo?</h2>
+    <fieldset id="qs">
+      <legend class="small" style="margin-bottom:6px">Tick everything that applies.</legend>
+      <label class="q"><input type="checkbox" value="others" data-w="2"><span><b>Other people's faces</b><small>They may not want to be shared.</small></span></label>
+      <label class="q"><input type="checkbox" value="child" data-w="3"><span><b>A child</b><small>Children can't give consent.</small></span></label>
+      <label class="q"><input type="checkbox" value="place" data-w="2"><span><b>Your home, school or exact location</b><small>A street sign, house number or location tag.</small></span></label>
+      <label class="q"><input type="checkbox" value="doc" data-w="4"><span><b>Documents or numbers</b><small>An ID card, ticket, number plate or screen with personal details.</small></span></label>
+      <label class="q"><input type="checkbox" value="private" data-w="3"><span><b>A private moment</b><small>At home, unwell, or something you'd only share with close people.</small></span></label>
+    </fieldset>
+  </section>
+
+  <section class="card" aria-labelledby="s3">
+    <p class="step">Step 3</p>
+    <h2 id="s3">Who did you plan to share it with?</h2>
+    <div class="aud" role="radiogroup" aria-labelledby="s3">
+      <label><input type="radio" name="aud" value="3" checked>Public</label>
+      <label><input type="radio" name="aud" value="2">Friends</label>
+      <label><input type="radio" name="aud" value="1">Close friends</label>
+      <label><input type="radio" name="aud" value="0">Only me</label>
+    </div>
+    <p style="margin:18px 0 0"><button class="btn" id="go" type="button">Suggest a privacy setting</button></p>
+  </section>
+
+  <section class="card" id="result" aria-live="polite">
+    <p class="step">Suggestion</p>
+    <div class="verdict"><span id="vText"></span><span class="pill" id="vPill"></span></div>
+    <p id="vCompare" class="small"></p>
+    <ul class="reasons" id="vReasons"></ul>
+    <p class="tips" id="vTips"></p>
+  </section>
+
+  <footer>Concept demo for my portfolio, built with AI help. It uses simple rules in plain JavaScript, and no data leaves your browser.</footer>
+</div>
+<script>
+const LEVELS=["Only me","Close friends","Friends","Public"];
+const COLORS=["#b42318","#a15c00","#4a2fd6","#16794a"];
+const WHY={others:"Other people's faces are in it. Ask them before sharing widely.",child:"A child is in it. Keep it to people you know.",place:"It shows where you live or study, which strangers could use.",doc:"It shows documents or numbers that could be misused.",private:"It is a private moment."};
+const TIP={others:"Blur or crop out faces you don't have permission to share.",child:"Avoid showing the child's school uniform or location.",place:"Remove the location tag and crop out signs or house numbers.",doc:"Crop or blur any card, ticket or number plate.",private:"Share it only with people you trust."};
+document.getElementById('file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{document.getElementById('preview').innerHTML='<img alt="Your chosen photo" src="'+r.result+'">'};r.readAsDataURL(f);
+});
+document.getElementById('go').addEventListener('click',()=>{
+  const ticked=[...document.querySelectorAll('#qs input:checked')];
+  const risk=ticked.reduce((a,i)=>a+ +i.dataset.w,0);
+  let level=risk===0?3:risk<=2?2:risk<=4?1:0;
+  if(ticked.some(i=>i.value==='doc'))level=Math.min(level,1);
+  const planned=+document.querySelector('input[name=aud]:checked').value;
+  document.getElementById('vText').textContent=LEVELS[level];
+  const p=document.getElementById('vPill');p.textContent=risk===0?'Low risk':risk<=4?'Some risk':'High risk';p.style.background=COLORS[level];
+  document.getElementById('vCompare').textContent=planned>level?'You planned "'+LEVELS[planned]+'". That is wider than suggested.':planned<level?'You planned "'+LEVELS[planned]+'". That is already safe.':'This matches what you planned.';
+  document.getElementById('vReasons').innerHTML=ticked.length?ticked.map(i=>'<li>'+WHY[i.value]+'</li>').join(''):'<li>Nothing sensitive was ticked, so sharing widely looks fine.</li>';
+  document.getElementById('vTips').innerHTML=ticked.length?'<b>Tips:</b> '+ticked.map(i=>TIP[i.value]).join(' '):'';
+  const res=document.getElementById('result');res.style.display='block';res.scrollIntoView({behavior:'smooth',block:'start'});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahe Jabeen · Portfolio for Master's applications</title>
+<meta name="description" content="Mahe Jabeen, Design Lead and UX Lead. Case studies in enterprise, fintech, AI, edtech and consumer products.">
+<meta property="og:title" content="Mahe Jabeen, Design Lead">
+<meta property="og:description" content="I lead the design process, not just the screens.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23C7D0A9%22/%3E%3Cpath%20d%3D%22M6%2025V7l10%2011L26%207v14.5c0%203.6-2.4%205.5-5.2%205.5-2.6%200-4.5-1.7-4.8-4.2%22%20fill%3D%22none%22%20stroke%3D%22%231f1a16%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* Mahe Jabeen portfolio: base styles
+   Colours live in :root below. Change a value once and it updates everywhere.
+   light-dark(A,B) = A in light mode, B in dark mode.
+
+   Design notes
+   VOICE   an editorial designer portfolio: quiet, typographic, confident
+   IDEA    a printed monograph: statement, plates of work with captions, an index, a CV
+   COLOUR  lavender-white #F6F4FA ground, ink #16131F, lavender tints for plates and bands, deep violet #2A1F57 footer; night #0F0D16
+   TYPE    Inter Tight for statements, Instrument Serif italic for emphasis, Inter for text
+   LAYOUT  hairline rules and a 12-column feel; label column on the left, content on the right */
+
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F4FA,#0F0D16);
+  --ink:light-dark(#16131F,#EDEAF5);
+  --mut:light-dark(#6E6880,#9D97B0);
+  --line:light-dark(#DDD7EC,#2A2540);
+  --stage:light-dark(#ECE7F8,#1A1628);
+  --p50:light-dark(#EFEAFD,#17132A);
+  --p100:light-dark(#E3DAFB,#211B3B);
+  --p200:light-dark(#CFC2F7,#2E2652);
+  --acc:#B9A7FF;
+  --acc-ink:light-dark(#5B45D6,#C8BBFF);
+  --deep:light-dark(#2A1F57,#1B1538);
+  --hl:light-dark(#CFC3FF,#4a3d8f);
+  --ok:#3DBA6F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:0}
+p{margin:0 0 1em}
+a{color:inherit}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:1.06em}
+mark{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 .05em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc-ink);outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:99;background:var(--ink);color:var(--bg);padding:8px 14px}
+.wrap{width:min(100% - 2*max(4vw,16px),1240px);margin-inline:auto}
+.lbl{font:500 14px/1.4 Inter,sans-serif;letter-spacing:0;color:var(--mut);margin:0}
+.ul{text-decoration:none;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
+
+/* header: logo left, floating tab pill centred, call to action right */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:45;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;height:84px;padding-inline:max(4vw,16px);transition:background .4s,box-shadow .4s}
+.hdr::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;background:linear-gradient(var(--bg) 55%,transparent);opacity:0;transition:opacity .4s;pointer-events:none}
+.hdr.sc::before{opacity:1}
+.hl{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 18px "Inter Tight",sans-serif;letter-spacing:-.02em;flex:none}
+.lm{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--p50);border:1px solid var(--p100);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.logo:hover .lm{transform:rotate(-8deg)}
+.mk{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.crumb{display:flex;align-items:center;gap:8px;font:500 14.5px Inter,sans-serif;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.crumb::before{content:"/";color:var(--p200)}
+.crumb b{font-weight:500;color:var(--ink)}
+.seg{position:relative;display:flex;gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--line);box-shadow:0 10px 30px -14px #2A1F5755,inset 0 1px 0 #ffffff50}
+.seg a{position:relative;z-index:1;text-decoration:none;font:500 15px Inter,sans-serif;color:var(--ink);padding:9px 18px;border-radius:999px;transition:color .25s,background .3s,box-shadow .3s;white-space:nowrap}
+.seg a.on{background:var(--acc-ink);color:#fff;box-shadow:0 6px 16px -8px var(--acc-ink)}
+:root[data-mode=dark] .seg a.on{color:#16131F;box-shadow:none}
+.seg a sup{font-size:9.5px;margin-left:2px;opacity:.7;line-height:0;vertical-align:.6em}
+.seg a.on sup{opacity:.85}
+.ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--p100);opacity:0;transition:left .32s cubic-bezier(.2,.7,.2,1),width .32s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.ind.on{opacity:1}
+.hr{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.tgl{flex:none;width:46px;height:28px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 78%,transparent);cursor:pointer;position:relative;padding:0}
+.tgl-dot{position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;background:var(--acc-ink);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+:root[data-mode=dark] .tgl-dot{transform:translateX(18px)}
+.hbtn{flex:none;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;background:var(--acc-ink);color:#fff;text-decoration:none;font:600 15px Inter,sans-serif;box-shadow:0 10px 26px -8px var(--acc-ink);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+:root[data-mode=dark] .hbtn{color:#16131F}
+.hbtn i{font-style:normal;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.hbtn:hover{transform:translateY(-2px);box-shadow:0 16px 32px -10px var(--acc-ink)}
+.hbtn:hover i{transform:translateX(4px)}
+:root[data-mode=dark] .hbtn{box-shadow:0 4px 14px -8px #000c}
+:root[data-mode=dark] .hbtn:hover{box-shadow:0 8px 20px -10px #000e}
+:root[data-mode=dark] .seg{box-shadow:0 8px 24px -16px #000c}
+.mbtn{display:none;flex:none;background:var(--ink);color:var(--bg);border:0;border-radius:999px;font:500 14.5px Inter,sans-serif;height:44px;padding:0 18px;cursor:pointer}
+.menu{position:fixed;top:84px;left:max(4vw,16px);right:max(4vw,16px);z-index:44;background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:10px 22px 20px;display:none;flex-direction:column;box-shadow:0 24px 60px -30px #2A1F5788}
+.menu.open{display:flex}
+.menu nav{display:grid}
+.menu nav a{font:500 34px/1.2 "Inter Tight",sans-serif;letter-spacing:-.035em;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.menu small{color:var(--mut);margin-top:16px}
+.view{display:none}.view.on{display:block}
+#main{padding-top:84px}
+
+/* home */
+.intro{padding-top:clamp(40px,7vw,112px);padding-bottom:clamp(48px,6vw,88px)}
+.stmt{font-size:clamp(32px,4.5vw,64px);line-height:1.1;letter-spacing:-.035em;max-width:22ch;font-weight:500;text-wrap:pretty}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(44px,6vw,80px) 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--mut);margin-bottom:4px}
+.facts dd{margin:0;font-size:15.5px}
+.blkhome{padding-bottom:clamp(64px,9vw,128px)}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.lrow .ul{font-size:14.5px}
+
+/* project plates */
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(16px,2vw,28px)}
+.proj{display:block;text-decoration:none}
+.proj.full{grid-column:1/-1}
+.stage{position:relative;background:var(--stage);border-radius:6px;overflow:hidden;display:grid;place-items:center;aspect-ratio:4/3;padding:8%}
+.proj.full .stage{aspect-ratio:16/8;padding:6% 18%}
+.stage .inner{width:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .stage .inner{transform:scale(1.035)}
+.cap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding-top:16px}
+.cap .nm{font:500 19px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.cap .ds{color:var(--mut);font-size:15px}
+.cap .yr{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+
+/* index */
+.index{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px minmax(0,1.2fr) minmax(0,1fr) minmax(0,.7fr) 24px;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:color .3s}
+.row .y{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.row .nm{font:500 clamp(20px,2vw,26px) "Inter Tight",sans-serif;letter-spacing:-.025em;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.row .ds,.row .rl{color:var(--mut);font-size:15px}
+.row .ar{justify-self:end;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.index:hover .row{color:var(--mut)}
+.index .row:hover{color:var(--ink)}
+.row:hover .nm{transform:translateX(10px)}
+.row:hover .ar{transform:translate(3px,-3px)}
+
+.clients .names{font:500 clamp(26px,3.4vw,46px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.035em;margin-top:22px;max-width:28ch}
+.clients .names i{font-style:normal;color:var(--line)}
+.two,.blk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:24px;border-top:1px solid var(--line);padding-top:22px}
+.say{font:500 clamp(24px,2.6vw,36px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-bottom:26px;max-width:30ch}
+
+/* page heads */
+.ph{padding-top:clamp(32px,5vw,80px);padding-bottom:clamp(48px,6vw,96px)}
+.big{font-size:clamp(60px,11vw,172px);line-height:.92;letter-spacing:-.055em;font-weight:500;margin:10px 0 0}
+.big sup{font-size:.18em;letter-spacing:0;vertical-align:top;margin-left:8px;color:var(--mut);font-weight:400;position:relative;top:.6em}
+.pintro{font-size:clamp(17px,1.5vw,20px);max-width:52ch;color:var(--mut);margin-top:26px}
+.tabs{display:flex;gap:24px;flex-wrap:wrap;margin:44px 0 36px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:12px 0;font:500 15px Inter,sans-serif;color:var(--mut);cursor:pointer;position:relative;min-height:44px}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--ink)}
+.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+.tabs button sup{font-size:10px;margin-left:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(16px,2vw,28px)}
+.empty{color:var(--mut)}
+
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:24px;margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line);padding-top:22px}
+.por{margin:0;background:var(--stage);border-radius:6px;aspect-ratio:4/5;display:grid;place-items:center;position:relative;align-self:start}
+.por .mk{width:42%;height:auto;stroke-width:1.6}
+.por figcaption{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mut)}
+.abtx{max-width:64ch}
+.abtx p:not(.say){color:var(--mut);font-size:17px}
+.abtx p:nth-of-type(2){color:var(--ink)}
+.blk{padding-bottom:clamp(56px,7vw,104px)}
+.cv{list-style:none;margin:0;padding:0}
+.cv li{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cv li:first-child{padding-top:0}
+.cv span{color:var(--mut);font-size:15px}
+.cv b{font:500 20px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}
+.caps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.caps h3{font-size:20px;margin-bottom:12px}
+.caps ul{margin:0;padding:0;list-style:none;color:var(--mut);font-size:15.5px}
+.caps li{padding:7px 0;border-top:1px solid var(--line)}
+.caps p{color:var(--mut);font-size:15.5px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}
+.steps .n{display:block;font-size:13.5px;color:var(--acc-ink);margin-bottom:6px}
+.steps h3{font-size:20px;margin-bottom:8px}
+.steps p{color:var(--mut);font-size:15.5px;margin:0}
+.tk{list-style:none;margin:0;padding:0}
+.tk li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tk li:first-child{padding-top:0}
+.tk b{font-weight:500}
+.tk span{color:var(--mut)}
+
+/* contact */
+.cg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--line);padding-top:22px}
+.cg p{margin:6px 0 0}
+.mailbig{font:500 clamp(22px,2.6vw,36px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+.copy{margin-top:18px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;min-height:44px;padding:0 20px;font:500 14.5px Inter,sans-serif;cursor:pointer}
+
+/* footer */
+.ftr{margin-top:0}
+.ftr .wrap{border-top:1px solid var(--line)}
+.fcta{display:grid;gap:10px;padding:clamp(48px,7vw,96px) 0;text-decoration:none}
+.fbig{font:500 clamp(48px,9vw,140px)/.95 "Inter Tight",sans-serif;letter-spacing:-.055em}
+.fbig i{font-style:normal;display:inline-block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fcta:hover .fbig i{transform:translateX(16px)}
+.fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0 28px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.no-cta .fcta{display:none}
+
+/* case study */
+.chd{padding-top:clamp(24px,4vw,64px)}
+.back{display:inline-block;color:var(--mut);text-decoration:none;font-size:15px;margin-bottom:clamp(28px,4vw,48px)}
+.back:hover{color:var(--ink)}
+.chg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;padding-bottom:clamp(36px,5vw,64px)}
+.chg h1{font-size:clamp(56px,9vw,140px);line-height:.92;letter-spacing:-.055em}
+.chg .tg{font:500 clamp(20px,2vw,28px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.025em;margin-top:20px;max-width:30ch}
+.meta{margin:0;border-top:1px solid var(--line)}
+.meta div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.meta dt{color:var(--mut)}.meta dd{margin:0}
+.xl{aspect-ratio:16/8.5;padding:7% 20%}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
+.res div{padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}
+.res b{display:block;font:500 clamp(36px,4vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.045em;white-space:nowrap}
+.res span{display:block;color:var(--mut);font-size:15px;margin-top:10px;max-width:26ch}
+.cs{padding-top:clamp(56px,7vw,104px)}
+.cs .blk{padding-bottom:clamp(44px,5vw,72px)}
+.cs .ct{max-width:780px}
+.cs .lead{font:500 clamp(20px,1.9vw,26px)/1.4 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.cs h3{font-size:19px;margin:28px 0 10px}
+.cs h3:first-child{margin-top:0}
+.cs ul{margin:0;padding:0;list-style:none}
+.cs ul li{padding:10px 0 10px 26px;border-bottom:1px solid var(--line);position:relative}
+.cs ul li::before{content:"";position:absolute;left:2px;top:21px;width:10px;height:1px;background:var(--ink)}
+.cs .brief{margin-top:26px;font:400 clamp(22px,2vw,28px)/1.3 "Instrument Serif",Georgia,serif;font-style:italic;padding-left:22px;border-left:2px solid var(--acc)}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin-top:8px}
+.fl div{border-top:1px solid var(--line);padding-top:12px}
+.fl b{display:block;font-weight:500;margin-bottom:4px}
+.fl p{color:var(--mut);font-size:15.5px;margin:0}
+.orow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.orow:first-child{padding-top:0}
+.orow b{font-weight:500}
+.orow p{margin:0;color:var(--mut)}
+.next{display:block;text-decoration:none;border-top:1px solid var(--line);padding-top:22px;margin-bottom:clamp(56px,7vw,104px)}
+.next .nrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px}
+.next .nn{font:500 clamp(44px,7vw,104px)/.95 "Inter Tight",sans-serif;letter-spacing:-.05em}
+.next .stage{aspect-ratio:16/6;padding:4% 26%}
+
+/* illustrations (schematic sketches) */
+.f{background:#fff;color:#141414;border-radius:8px;overflow:hidden;box-shadow:0 1px 1px #0000000d,0 24px 48px -28px #0000004d;font:10px/1.3 Inter,sans-serif;text-align:left}
+.f .bar{display:flex;gap:4px;padding:7px 9px;background:#f5f3fa;border-bottom:1px solid #e8e4f1}
+.f .bar i{width:7px;height:7px;border-radius:50%;background:#d6d0e4}
+.f .bd{padding:9px;display:grid;gap:7px}
+.f.dark{background:#161616;color:#eee;border:6px solid #262626}
+.f.ph{border:6px solid #141414;border-radius:22px;max-width:150px;margin-inline:auto;width:100%}
+.f.ph .notch{height:12px;display:flex;justify-content:center}.f.ph .notch i{width:38px;height:6px;margin-top:3px;border-radius:5px;background:#141414}
+.g{display:grid;gap:6px}
+.t{background:#f5f3fa;border-radius:6px;padding:7px}
+.dark .t{background:#232323}
+.ln{height:5px;border-radius:3px;background:#e4e0ef;margin:4px 0}
+.dark .ln{background:#3a3a3a}
+.k{font:500 15px "Inter Tight",sans-serif;color:#141414;letter-spacing:-.02em}
+.lab{font-size:8.5px;color:#76726b}
+.bars{display:flex;align-items:flex-end;gap:4px;height:54px}.bars i{flex:1;border-radius:2px 2px 0 0;background:#141414}.bars i:nth-child(3n){background:#B9A7FF}
+.chip{display:inline-block;border-radius:999px;padding:2px 7px;font-size:8.5px;font-weight:500;background:#eeeaff;color:#4a3aa8;margin:2px 2px 0 0}
+.stage .f{font-size:12px}.stage .k{font-size:20px}.stage .lab{font-size:11px}.stage .chip{font-size:11px}.stage .bars{height:96px}.stage .ln{height:6px}.stage .f.ph{max-width:200px}
+.proj.full .stage .f.ph,.xl .f.ph{max-width:240px}
+.xl .f{font-size:14px}.xl .k{font-size:26px}.xl .lab{font-size:12px}.xl .chip{font-size:12px}.xl .bars{height:140px}.xl .ln{height:8px}
+
+/* purple tints */
+::selection{background:var(--acc);color:#16131F}
+.lbl{color:var(--acc-ink)}
+.lrow .lbl+.lbl,.facts dt,.cap .yr,.row .y{color:var(--mut)}
+.mk{stroke:var(--acc-ink)}
+.logo span{color:var(--ink)}
+.tabs button.on::after{background:var(--acc-ink)}
+.big sup,.tabs button sup{color:var(--acc-ink)}
+.tgl{border-color:var(--p200);background:color-mix(in srgb,var(--p50) 70%,transparent)}
+.tgl-dot{background:var(--acc-ink)}
+.ul{background-image:linear-gradient(var(--acc-ink),var(--acc-ink))}
+.intro{position:relative;isolation:isolate}
+.intro::before{content:"";position:absolute;z-index:-1;inset:-84px calc(50% - 50vw) 0;background:radial-gradient(60% 70% at 85% 20%,var(--p100),transparent 70%),linear-gradient(var(--p50),var(--bg))}
+.facts{border-top-color:var(--p200)}
+.stage{background:linear-gradient(155deg,var(--p50),var(--stage))}
+.feat .proj:nth-child(2) .stage,.grid .proj:nth-child(4n+2) .stage,.grid .proj:nth-child(4n+3) .stage{background:linear-gradient(155deg,var(--p100),var(--p50))}
+.feat .proj:nth-child(4) .stage{background:linear-gradient(155deg,var(--p200),var(--p100))}
+.index .row:hover{background:linear-gradient(90deg,var(--p50),transparent)}
+.row .ar{color:var(--acc-ink)}
+.clients{position:relative;isolation:isolate;padding-top:clamp(56px,7vw,96px)}
+.clients::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--p50);border-block:1px solid var(--line)}
+.clients{margin-bottom:clamp(64px,9vw,128px)}
+.clients .names i{color:var(--acc)}
+.say em,.stmt em,.abtx em{color:var(--acc-ink)}
+.por{background:linear-gradient(160deg,var(--p100),var(--p50))}
+.cv span:first-child,.steps .n,.res span{color:var(--mut)}
+.steps .n{color:var(--acc-ink)}
+.caps li,.tk li,.cv li,.orow,.cs ul li,.meta div,.res div,.res{border-color:var(--line)}
+.cs ul li::before{background:var(--acc-ink)}
+.res b{color:var(--acc-ink)}
+.cs .brief{border-left-color:var(--acc-ink);background:linear-gradient(90deg,var(--p50),transparent);padding:14px 0 14px 22px}
+.copy{background:var(--acc-ink);color:light-dark(#fff,#16131F)}
+.ftr{background:var(--deep);color:#EDEAF5;margin-top:clamp(24px,4vw,48px)}
+.ftr .wrap{border-top:0}
+.ftr .lbl{color:var(--acc)}
+.fbig i{color:var(--acc)}
+.fbot{border-top-color:#ffffff1f;color:#B9B2D3}
+.fbot .ul{background-image:linear-gradient(var(--acc),var(--acc));color:#EDEAF5}
+.no-cta .ftr{margin-top:0}
+
+.menu nav a.on{color:var(--acc-ink)}
+
+/* real project screens */
+.stage.img{padding:7% 7% 0;place-items:end center;align-items:end}
+.proj.full .stage.img{padding:5% 14% 0}
+.stage.img .inner{align-self:end}
+.stage.img img,.shot img{display:block;width:100%;height:auto}
+.stage.img img{border-radius:8px 8px 0 0;box-shadow:0 1px 1px #0000000d,0 24px 48px -24px #2A1F5766}
+.stage.img.tall{padding:7% 22% 0}
+.xl.img{padding:5% 10% 0}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,2.4vw,32px) clamp(14px,1.6vw,22px);grid-auto-flow:dense}
+.shot{margin:0;grid-column:span 6;cursor:zoom-in}
+.shot.lead{grid-column:1/-1}
+.shot.s-t{grid-column:span 4}
+.shot.s-p{grid-column:span 3}
+.shot .sf{background:linear-gradient(155deg,var(--p50),var(--stage));border-radius:6px;padding:6%;overflow:hidden;display:grid;place-items:center}
+.shot.s-t .sf{max-height:620px;align-items:start}
+.shot.s-p .sf{padding:8% 14%}
+.shot img{border-radius:6px;box-shadow:0 1px 1px #0000000d,0 20px 40px -24px #2A1F5766;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.02)}
+.shot figcaption{font-size:14px;color:var(--mut);padding-top:10px}
+.shot button{all:unset;display:block;width:100%;cursor:zoom-in}
+.shot button:focus-visible{outline:2px solid var(--acc-ink);outline-offset:4px;border-radius:6px}
+.lb{position:fixed;inset:0;z-index:70;background:color-mix(in srgb,#0F0D16 92%,transparent);backdrop-filter:blur(8px);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:8px;padding:56px 16px 24px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px}
+.lbsc{overflow:auto;display:grid;place-items:start center;border-radius:8px}
+.lbsc img{max-width:100%;height:auto;display:block;border-radius:8px}
+.lb figcaption{color:#D9D4EA;font-size:14.5px;text-align:center}
+.lbx{position:absolute;top:14px;right:16px;background:#ffffff1a;color:#fff;border:0;border-radius:999px;height:40px;padding:0 18px;font:500 14px Inter,sans-serif;cursor:pointer}
+.lbn{width:52px;height:52px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff12;color:#fff;font-size:20px;cursor:pointer}
+.lbn:hover,.lbx:hover{background:#ffffff26}
+
+.blk.wide{grid-template-columns:minmax(0,1fr);gap:28px}
+
+/* hero: rounded panel fading from lavender to the page, centred headline */
+.intro{padding-top:12px;padding-bottom:clamp(56px,7vw,96px)}
+.intro::before{display:none}
+.hp{position:relative;isolation:isolate;text-align:center;border-radius:44px 44px 0 0;padding:clamp(44px,6vw,88px) clamp(16px,4vw,48px) 8px;background:linear-gradient(180deg,var(--p100) 0%,color-mix(in srgb,var(--p50) 70%,transparent) 38%,transparent 78%)}
+/* one outline that follows the rounded corners and fades out downwards */
+.hp::before{content:"";position:absolute;inset:0;z-index:-1;border:1px solid var(--p200);border-bottom:0;border-radius:inherit;pointer-events:none;-webkit-mask-image:linear-gradient(#000 0%,#000 25%,transparent 70%);mask-image:linear-gradient(#000 0%,#000 25%,transparent 70%)}
+.avail{display:inline-flex;align-items:center;gap:2px;font-size:14px;color:var(--mut);padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);margin:0 0 28px}
+.stmt.hh{font-size:clamp(42px,6.6vw,100px);line-height:1.04;letter-spacing:-.045em;font-weight:600;max-width:none;margin:0 auto;text-wrap:balance}
+.stmt.hh em{color:var(--acc-ink);font-size:1.08em;letter-spacing:-.01em}
+.badge{display:inline-grid;place-items:center;width:.86em;height:.86em;border-radius:50%;border:2px solid var(--p200);background:var(--bg);vertical-align:-.08em;margin-left:.12em;box-shadow:0 8px 20px -10px var(--acc-ink)}
+.badge svg{width:56%;height:56%;fill:none;stroke:var(--acc-ink);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.hdiv{height:1.5px;width:min(100%,820px);margin:clamp(32px,4vw,48px) auto;background:linear-gradient(90deg,transparent,var(--acc-ink) 50%,transparent);opacity:.45}
+.hlead{font:500 clamp(19px,2vw,28px)/1.35 "Inter Tight",sans-serif;letter-spacing:-.025em;color:var(--mut);max-width:40ch;margin:0 auto}
+.hlead em{color:var(--acc-ink);font-size:1.15em}
+.cos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;margin:22px auto 0;font-size:16px}
+.cos b{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--ink)}
+.co{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--c);color:#fff;font:700 12px Inter,sans-serif;font-style:normal}
+.cos .sep,.cos .plus{color:var(--mut)}
+.scrollcue{display:inline-grid;justify-items:center;gap:6px;margin-top:clamp(40px,6vw,72px);text-decoration:none;color:var(--mut)}
+.mouse{width:24px;height:38px;border:2px solid currentColor;border-radius:14px;display:flex;justify-content:center;padding-top:6px}
+.mouse i{width:3px;height:7px;border-radius:2px;background:var(--acc-ink)}
+.chev{width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.6}
+.scrollcue:hover{color:var(--acc-ink)}
+.facts{display:none}
+
+/* decluttered layouts */
+.cs .ct.sol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px;max-width:none}
+.cs .ct.sol h3{margin-top:0}
+.cs .ct.sol>div{margin-bottom:24px}
+.gal .xtra{display:none}
+.gal.all .xtra{display:block}
+.more{display:block;margin:28px auto 0;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:46px;padding:0 24px;font:500 15px Inter,sans-serif;cursor:pointer;transition:background .3s,border-color .3s}
+.more:hover{background:var(--p50);border-color:var(--p200)}
+.tools{font:500 clamp(18px,1.6vw,22px)/1.6 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0;max-width:44ch}
+.tools i{font-style:normal;color:var(--mut);margin:0 4px}
+.caps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.caps li{font-size:15px}
+
+/* screens gallery: even 3-column grid of equal tiles (click opens the full screen) */
+.gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.gal .shot,.gal .shot.s-t,.gal .shot.s-p,.gal .shot.lead{grid-column:auto}
+.gal .shot .sf{aspect-ratio:4/3;padding:0;display:block;max-height:none;border-radius:8px;border:1px solid var(--line)}
+.gal .shot img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:0;box-shadow:none}
+.gal .shot.s-p .sf{padding:6% 0 0;background:linear-gradient(155deg,var(--p100),var(--p50))}
+.gal .shot.s-p img{object-fit:contain;object-position:top}
+.next .stage{aspect-ratio:16/4.6}
+
+/* hero additions */
+.hi2{font-size:clamp(16px,1.3vw,18px);color:var(--mut);max-width:58ch;margin:14px auto 0}
+.hacts{margin-top:28px}
+.hbtn2{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:600 15px Inter,sans-serif;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.hbtn2:hover{transform:translateY(-2px)}
+.hbtn2 i{font-style:normal}
+.scrollcue{margin-top:clamp(28px,4vw,48px)}
+
+/* proof strip */
+.proof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:clamp(64px,9vw,120px)}
+.proof div{padding:24px 20px 24px 0}
+.proof div+div{padding-left:20px;border-left:1px solid var(--line)}
+.proof b{display:block;font:500 clamp(30px,3vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--acc-ink);white-space:nowrap}
+.proof span{display:block;font-size:14px;color:var(--mut);margin-top:10px;max-width:22ch}
+
+/* featured project rows */
+.feat{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(48px,6vw,88px)}
+.frow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;text-decoration:none}
+.frow:nth-child(even) .stage{order:2}
+.frow .stage{aspect-ratio:4/3}
+.frow:hover .stage .inner{transform:scale(1.03)}
+.flab{font-size:14px;color:var(--acc-ink);font-weight:500;margin:0 0 12px}
+.frow h3{font-size:clamp(26px,2.6vw,36px);line-height:1.12;letter-spacing:-.035em;margin-bottom:14px}
+.fdesc{color:var(--mut);margin:0 0 18px}
+.fmeta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:0 0 20px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* how I work */
+.how .say{max-width:34ch}
+.hw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:8px}
+.hw .n{display:block;font-size:13px;color:var(--acc-ink);margin-bottom:12px}
+.hw h3{font-size:19px;line-height:1.25;margin-bottom:10px}
+.hw p{color:var(--mut);font-size:15px;margin:0}
+
+/* about: role details and capabilities */
+.cv li.cur{grid-template-rows:auto auto}
+.cv .role{grid-column:2/-1;margin:10px 0 0;padding:0 0 0 18px;color:var(--mut);font-size:15px}
+.cv .role li{display:list-item;border:0;padding:3px 0}
+.cv .role li::marker{color:var(--acc-ink)}
+
+/* case studies: notes, inline screens, diagrams */
+.cs .note{border-left:2px solid var(--acc-ink);padding:10px 0 10px 18px;background:linear-gradient(90deg,var(--p50),transparent);font-weight:500}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:26px}
+.sgrid .shot,.sgrid .shot.s-t,.sgrid .shot.s-p{grid-column:auto}
+.sgrid.n1{grid-template-columns:minmax(0,1fr)}
+.sgrid.n3>.shot:first-child{grid-column:1/-1}
+.sgrid .shot .sf{aspect-ratio:16/10;padding:0;display:block;border-radius:8px;border:1px solid var(--line)}
+.sgrid.n1 .shot .sf{aspect-ratio:auto}
+.sgrid .shot img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:0;box-shadow:none}
+.sgrid .shot.s-p .sf{padding:6% 0 0;background:linear-gradient(155deg,var(--p100),var(--p50))}
+.sgrid .shot.s-p img{object-fit:contain}
+.dg{margin-top:26px;padding:clamp(18px,2.4vw,28px);border-radius:10px;background:linear-gradient(155deg,var(--p50),var(--stage));border:1px solid var(--line)}
+.dg-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.dg-box b{font:600 15px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.dg-box span{font-size:13.5px;color:var(--mut);line-height:1.4}
+.dg-box small{font-size:12px;color:var(--acc-ink)}
+.dg-key{background:var(--acc-ink);border-color:var(--acc-ink)}
+.dg-key b,.dg-key span,.dg-key small{color:#fff}
+:root[data-mode=dark] .dg-key b,:root[data-mode=dark] .dg-key span,:root[data-mode=dark] .dg-key small{color:#16131F}
+.dg-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dg-row.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dg-join{display:flex;justify-content:space-around;height:26px;position:relative}
+.dg-join i{width:1.5px;background:var(--p200)}
+.conv .dg-key{max-width:440px;margin:0 auto;text-align:center}
+.dg-arrow{display:grid;place-items:center;color:var(--acc-ink);font-size:18px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:stretch}
+.flow.five{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr)}
+.dg-note{grid-column:1/-1;font-size:13px;color:var(--mut);margin:14px 0 0}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1.2fr);gap:8px;align-items:center}
+.dg-cap{font-size:13px;color:var(--mut);margin:0 0 10px}
+.dg-split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dg-dash{border-style:dashed;background:transparent}
+.dg-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;border-radius:10px;border:1.5px solid var(--acc-ink)}
+.tree{text-align:center}
+.dg-root{max-width:380px;margin:0 auto}
+.dg-branch{height:26px;margin:0 12.5%;border:1.5px solid var(--p200);border-bottom:0;border-radius:8px 8px 0 0;position:relative;top:13px}
+.dg-branch::before{content:"";position:absolute;left:50%;top:-14px;height:13px;width:1.5px;background:var(--p200)}
+.tree .dg-row{position:relative}
+.prods .dg-prod{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--pc);border-radius:8px;padding:16px;display:grid;gap:6px;align-content:start}
+.dg-prod b{font:600 20px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.dg-prod small{font-size:12px;color:var(--mut);text-transform:none}
+.dg-prod span{font-size:14px}
+.dg-prod em{font-size:16px;color:var(--ink);margin-top:6px}
+.dg-prod i{font-style:normal;font-size:13px;color:var(--mut)}
+.dg-band{margin-top:12px;padding:12px 16px;border-radius:8px;background:var(--deep);color:#EDEAF5;font-size:14px;text-align:center}
+.trust{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.dg-chat{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px}
+.dg-q{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:14.5px}
+.dg-a{border-radius:8px;padding:12px;background:var(--p50);border:1px solid var(--p100);font-size:14.5px}
+.dg-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dg-chip{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--p200);color:var(--acc-ink)}
+.dg-layers{list-style:none;margin:0;padding:16px;border-radius:8px;background:var(--bg);border:1px solid var(--line);counter-reset:l;display:grid;gap:10px;align-content:start}
+.dg-layers li{counter-increment:l;display:flex;gap:10px;align-items:center;font-size:14.5px}
+.dg-layers li::before{content:counter(l);width:24px;height:24px;border-radius:50%;background:var(--acc-ink);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+:root[data-mode=dark] .dg-layers li::before{color:#16131F}
+
+/* responsive */
+@media(max-width:1100px){.crumb{display:none}}
+@media(max-width:980px){.proof{grid-template-columns:repeat(3,minmax(0,1fr))}.proof div:nth-child(4){padding-left:0;border-left:0}.proof div:nth-child(n+4){border-top:1px solid var(--line)}.hw{grid-template-columns:repeat(2,minmax(0,1fr))}.frow{grid-template-columns:minmax(0,1fr)}.frow:nth-child(even) .stage{order:0}.flow,.flow.five{grid-template-columns:minmax(0,1fr)}.flow .dg-arrow{transform:rotate(90deg);height:22px}.dg-row.four{grid-template-columns:repeat(2,minmax(0,1fr))}.dg-branch{display:none}.ba{grid-template-columns:minmax(0,1fr)}.ba .dg-arrow{transform:rotate(90deg)}.trust{grid-template-columns:minmax(0,1fr)}.caps{grid-template-columns:repeat(2,minmax(0,1fr))}.cs .ct.sol{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) 20px}.row .rl{display:none}.chg{grid-template-columns:minmax(0,1fr)}.caps.three{grid-template-columns:minmax(0,1fr)}.cg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cg>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){.hdr{grid-template-columns:minmax(0,1fr) auto;height:72px}.seg,.hbtn{display:none}.crumb{display:flex}.mbtn{display:block}#main{padding-top:72px}.menu{top:76px}.feat,.grid{grid-template-columns:minmax(0,1fr)}.proj.full .stage,.stage{aspect-ratio:4/3;padding:8%}.two,.blk,.ab{grid-template-columns:minmax(0,1fr)}.caps,.steps,.fl{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:48px minmax(0,1fr) 20px}.row .ds{display:none}.xl{aspect-ratio:4/3;padding:8%}.next .stage{aspect-ratio:16/9;padding:6% 14%}.por{max-width:320px}}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.lb{grid-template-columns:minmax(0,1fr);padding:60px 10px 16px}.lbn{display:none}}
+@media(max-width:520px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div{padding:18px 12px 18px 0!important;border-left:0!important;border-top:1px solid var(--line)}.hw,.dg-row,.dg-row.four,.dg-split,.sgrid{grid-template-columns:minmax(0,1fr)}.cv .role{grid-column:1}.hp{border-radius:28px 28px 0 0}.stmt.hh br{display:none}.cos{font-size:14.5px}.facts{grid-template-columns:minmax(0,1fr)}.cv li{grid-template-columns:minmax(0,1fr)}.cv li{gap:2px}.cg{grid-template-columns:minmax(0,1fr)}.orow,.tk li,.meta div{grid-template-columns:minmax(0,1fr);gap:2px}.cap{grid-template-columns:minmax(0,1fr) auto}.cap .ds{grid-column:1/-1;grid-row:2}}
+.por figcaption{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}.bys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}.bys figure{margin:0}.bys img{width:100%;border-radius:14px;display:block}.bys figcaption{font-size:13px;color:var(--mut);margin-top:10px}@media(max-width:760px){.bys{grid-template-columns:1fr;gap:24px}}
+.keyd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:clamp(40px,6vw,80px);margin-bottom:clamp(24px,4vw,48px)}.keyd .kt p{margin:0 0 14px}.keyd .kt .lbl{margin-top:18px}.keyd .kt .say{font-size:clamp(22px,2.3vw,30px);line-height:1.2}.kba.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.kba .lbl{margin:0 0 8px}.kba figure{margin:0}.lrow.mw{margin-top:clamp(48px,6vw,88px)}@media(max-width:820px){.keyd{grid-template-columns:1fr}}
+.ledn{color:var(--mut);font-size:16px;max-width:70ch;margin:28px 0 0}
+.fyp{margin-top:28px;padding:24px;border:1px solid var(--line);border-radius:16px}
+.fyp h3{font-size:20px;line-height:1.3;margin:8px 0 10px}
+.fyp p{color:var(--mut);font-size:15.5px;margin:0 0 10px;max-width:70ch}
+.fyp p:last-child{margin:0}
+.fypn{display:block;font-size:13px;margin-top:6px}
+@media(max-width:760px){.caps.three{grid-template-columns:1fr}}
+</style>
+<style>
+/* Motion and interaction. Everything here switches off for visitors with "reduce motion" turned on. */
+body{transition:background-color .5s,color .5s}
+#prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* statement: lines of words rise in */
+.stmt .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.1s + var(--i)*.035s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.facts,.hdiv,.hlead,.cos,.scrollcue,.avail{animation:fade 1s both}.avail{animation-delay:.05s}.hdiv{animation:line 1.2s .7s cubic-bezier(.2,.7,.2,1) both}.hlead{animation-delay:.9s}.cos{animation-delay:1.05s}.scrollcue{animation-delay:1.3s}
+@keyframes line{from{transform:scaleX(0);opacity:0}}
+.badge{animation:spin-in 1.1s .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes spin-in{from{transform:rotate(-120deg) scale(.4);opacity:0}}
+.mouse i{animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:0}}
+.chev{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px) rotate(45deg)}}
+@keyframes fade{from{opacity:0}}
+.stmt mark{background-size:0 100%;background-repeat:no-repeat;background-image:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);background-color:transparent;animation:mark 1s 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes mark{to{background-size:100% 100%}}
+/* illustrations draw in */
+.in .bars i{animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom}
+.bars i:nth-child(2){animation-delay:.05s}.bars i:nth-child(3){animation-delay:.1s}.bars i:nth-child(4){animation-delay:.15s}.bars i:nth-child(5){animation-delay:.2s}.bars i:nth-child(6){animation-delay:.25s}.bars i:nth-child(7){animation-delay:.3s}.bars i:nth-child(8){animation-delay:.35s}
+@keyframes grow{from{transform:scaleY(0)}}
+.in polyline{stroke-dasharray:120;animation:dash 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dash{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+/* index hover preview */
+#pv{position:fixed;left:0;top:0;z-index:50;width:340px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+#pv.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+#pv .stage{aspect-ratio:4/3;box-shadow:0 30px 60px -30px #2A1F5788}
+/* small interactions */
+.ul{transition:background-size .45s cubic-bezier(.2,.7,.2,1)}
+.ul:hover{background-size:0 1px;background-position:100% 100%}
+.logo .mk path{stroke-dasharray:80}
+.logo:hover .mk path{animation:draw 1.1s cubic-bezier(.2,.7,.2,1)}
+@keyframes draw{from{stroke-dashoffset:80}}
+.copy{transition:transform .3s cubic-bezier(.2,.7,.2,1)}.copy:active{transform:scale(.95)}
+.tabs button::after{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.pop{animation:pop .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.06s)}
+@keyframes pop{from{opacity:0;transform:translateY(24px)}}
+.next .nn{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.next:hover .nn{transform:translateX(14px)}
+.next .stage .inner{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.next:hover .stage .inner{transform:scale(1.04)}
+.menu.open{animation:fade .3s both}
+.menu.open nav a{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;opacity:0;transform:translateY(20px)}
+.menu.open nav a:nth-child(2){animation-delay:.05s}.menu.open nav a:nth-child(3){animation-delay:.1s}.menu.open nav a:nth-child(4){animation-delay:.15s}
+/* page transitions */
+::view-transition-old(root){animation:vtout .35s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtin .6s cubic-bezier(0,0,.2,1) both}
+@keyframes vtout{to{opacity:0;transform:translateY(-14px)}}
+@keyframes vtin{from{opacity:0;transform:translateY(18px)}}
+html.tvt::view-transition-old(root),html.tvt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(hover:none){#pv{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.stmt .w{opacity:1;transform:none}.stmt mark{background-size:100% 100%}#pv{display:none}}
+.por figcaption{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}.bys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}.bys figure{margin:0}.bys img{width:100%;border-radius:14px;display:block}.bys figcaption{font-size:13px;color:var(--mut);margin-top:10px}@media(max-width:760px){.bys{grid-template-columns:1fr;gap:24px}}
+.keyd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:clamp(40px,6vw,80px);margin-bottom:clamp(24px,4vw,48px)}.keyd .kt p{margin:0 0 14px}.keyd .kt .lbl{margin-top:18px}.keyd .kt .say{font-size:clamp(22px,2.3vw,30px);line-height:1.2}.kba.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.kba .lbl{margin:0 0 8px}.kba figure{margin:0}.lrow.mw{margin-top:clamp(48px,6vw,88px)}@media(max-width:820px){.keyd{grid-template-columns:1fr}}
+.gal .shot.s-c .sf{background:linear-gradient(155deg,var(--p100),var(--p50))}.gal .shot.s-c img{object-fit:contain;object-position:center}.keyd .shot.s-p img{max-width:300px;max-height:600px;margin:0 auto;display:block}.keyd{grid-template-columns:1fr!important}.keyd .kt{max-width:760px}.keyd .kba .shot .sf{max-height:none}.keyd .kba .shot.s-t .sf{max-height:720px}.zoomhint{font-size:13px;color:var(--mut,#777);margin-top:10px}@media(max-width:820px){.keyd .kba.two{grid-template-columns:1fr!important;display:grid}}
+.keyd .kt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);column-gap:24px;row-gap:0;max-width:none!important;border-top:1px solid var(--line);padding-top:22px}.keyd .kt>.lbl{grid-column:1;margin:0 0 28px!important;padding-top:4px}.keyd .kt>p:not(.lbl){grid-column:2;margin:0 0 28px;max-width:780px}.keyd .kt>.say{margin-bottom:16px}.keyd .kt>.zoomhint{margin:0}.keyd .kba{margin-top:clamp(32px,4vw,56px)}@media(max-width:760px){.keyd .kt{grid-template-columns:minmax(0,1fr)}.keyd .kt>.lbl,.keyd .kt>p:not(.lbl){grid-column:1}.keyd .kt>.lbl{margin:0 0 8px!important}}
+.shot.s-d .sf{background:#F6F4EF}.shot.s-d .sf img{object-fit:contain!important;object-position:center!important}.sgrid:has(.s-m){grid-template-columns:repeat(4,minmax(0,1fr))!important}.sgrid .shot.s-m .sf{aspect-ratio:9/16;background:#f3f3f6}.sgrid .shot.s-m img{object-fit:cover;object-position:top}@media(max-width:760px){.sgrid:has(.s-m){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#index{border-top:0}
+.blk>.ct~.ct{grid-column:2}@media(min-width:761px){.fl:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.blk>.ct~.ct{grid-column:1}}
+@media(min-width:761px){.gal:has(>.shot:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sgrid>.shot.s-d:first-child:not(:last-child){grid-column:1/-1}.sgrid>.shot.s-d:first-child .sf{aspect-ratio:auto!important}.sgrid>.shot.s-d:first-child .sf img{height:auto}
+/* case pages: every row fills the text column edge to edge */
+#v-case .blk>.sgrid{grid-column:1/-1;width:100%;margin-top:8px}
+#v-case .sgrid.al-col,#v-case .gal.al-col{display:flex!important;flex-direction:column;gap:32px;width:100%;max-width:none!important;margin-left:0!important;margin-right:0!important}
+#v-case .al-row{display:flex;gap:24px;align-items:flex-start;width:100%}
+#v-case .al-row>figure.shot{flex:var(--ar) 1 0;min-width:0;margin:0;grid-column:auto}
+#v-case .al-row.al-short{justify-content:center}
+#v-case .al-ph{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;justify-content:center;width:100%}
+#v-case .al-ph>figure.shot{margin:0;flex:none;width:calc((100% - 72px)/4)}
+#v-case .shot .sf{background:none!important;padding:0!important;border:0!important;border-radius:12px;overflow:hidden;max-height:none!important;aspect-ratio:auto!important;box-shadow:none!important}
+#v-case .shot.al-frame .sf{overflow-y:auto!important;overscroll-behavior:contain;border:1px solid var(--line)!important}
+#v-case .kba .shot.al-frame .sf{aspect-ratio:auto}
+#v-case .shot img{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:fill;border-radius:0;box-shadow:none;margin:0}
+#v-case .shot.al-frame button{display:block;width:100%}
+#v-case .al-hint{color:var(--mut);white-space:nowrap}
+#v-case .shot:hover img{transform:none}
+#v-case .shot,#v-case .shot *{outline:none!important}
+#v-case .chd .stage.xl{aspect-ratio:auto;padding:0;background:none;border-radius:12px;border:0;overflow:hidden;max-width:none;width:100%;margin-left:0;margin-right:auto}
+#v-case .chd .stage.xl .inner{transform:none;width:100%}
+#v-case .chd .stage.xl img{border-radius:0;box-shadow:none;width:100%;height:auto}
+#v-case .chd .stage.xl.al-tall{aspect-ratio:16/10}
+#v-case .chd .stage.xl.al-tall .inner,#v-case .chd .stage.xl.al-tall img{height:100%}
+#v-case .chd .stage.xl.al-tall img{object-fit:cover;object-position:top}
+#v-case .kba.al-kba{display:flex!important;flex-direction:column;gap:32px;width:100%;max-width:none!important;margin:0!important}
+#v-case .kba.al-kba>div{min-width:0;width:100%;flex:none!important}
+@media(max-width:760px){#v-case .al-row{flex-direction:column;gap:24px}#v-case .al-row>figure.shot{flex:none!important;width:100%!important}#v-case .al-ph{gap:16px}#v-case .al-ph>figure.shot{width:calc((100% - 16px)/2)}#v-case .kba.al-kba{flex-direction:column}#v-case .kba.al-kba>div{flex:none!important;width:100%}}
+/* project cards everywhere: the screen fills the card, no inner box */
+.stage.img:not(.xl){padding:0!important;background:none!important;border-radius:16px;border:1px solid var(--line);place-items:stretch!important;aspect-ratio:16/10!important;overflow:hidden}
+.stage.img:not(.xl) .inner{align-self:stretch!important;height:100%;width:100%}
+.stage.img:not(.xl) img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:0!important;box-shadow:none!important}
+.next .stage.img:not(.xl){aspect-ratio:21/8!important}
+/* stats row: four equal columns across the full width */
+.proof{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.proof div{padding:24px 20px!important;border-left:1px solid var(--line)!important;border-top:0!important}
+.proof div:first-child{padding-left:0!important;border-left:0!important}
+@media(max-width:760px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))!important}.proof div{padding:18px 12px!important;border-left:0!important}.proof div:nth-child(even){padding-left:16px!important;border-left:1px solid var(--line)!important}.proof div:nth-child(n+3){border-top:1px solid var(--line)!important}.proof div:nth-child(odd){padding-left:0!important}}
+
+@media(max-width:760px){#v-case .al-row.al-m{flex-direction:row;flex-wrap:wrap;gap:16px}#v-case .al-row.al-m>figure.shot{width:calc((100% - 16px)/2)!important;flex:none!important}}
+/* device screens: side by side on a soft panel, never full width */
+#v-case .al-row.al-dev{flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center;gap:40px;background:#ECECEE;border-radius:12px;padding:48px}
+#v-case .al-row.al-dev>figure.shot{flex:none!important}
+#v-case .al-row.al-dev .sf{border-radius:16px!important;border:1px solid #d6d6da!important;background:#fff!important}
+#v-case .al-row.al-dev .sf img{height:100%!important;object-fit:cover!important;object-position:top}
+#v-case .al-row.al-dev figcaption{margin-top:10px}
+@media(max-width:760px){#v-case .al-row.al-dev{gap:12px;padding:16px}#v-case .al-row.al-dev>figure.shot{width:auto}}
+#v-case .al-row.al-glbl{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc,#5B45D6);margin:16px 0 -16px}
+/* smaller screens: narrower case-study column, text and images together */
+@media(min-width:761px){#v-case .wrap{max-width:900px!important}
+#v-case .al-row:not(.al-dev)>figure.shot .sf{max-height:560px}
+#v-case .al-row:not(.al-dev)>figure.shot .sf img{object-fit:cover!important;object-position:top}
+#v-case .kba.al-kba .shot .sf{max-height:560px}
+#v-case .kba.al-kba .shot .sf img{object-fit:cover!important;object-position:top}
+#v-case .chd .stage.xl{max-height:560px}
+#v-case .chd .stage.xl img{object-fit:cover;object-position:top}
+#v-case .al-row.al-dev{padding:32px;gap:28px}}
+/* one title size on every case page, always one line */
+#v-case .chg h1{font-size:64px!important;line-height:1!important;letter-spacing:-.045em}
+#v-case .next .nn{font-size:56px!important}
+@media(max-width:760px){#v-case .chg h1{font-size:40px!important}#v-case .next .nn{font-size:34px!important}}
+@media(min-width:761px){#v-case .chg h1{font-size:60px!important}}
+
+.ix{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(32px,6vw,120px);align-items:start;padding-bottom:clamp(40px,5vw,64px)}
+.ix .kt{max-width:680px}.ix .kt p{margin:0 0 14px;line-height:1.6}.ix .kt .lbl{margin-top:22px;margin-bottom:8px}.ix .kt .lbl:first-child{margin-top:0}
+.ix .kt .say{font:500 clamp(22px,2.2vw,28px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.025em}
+.ix .kt ul{margin:0 0 14px;padding:0;list-style:none}.ix .kt li{padding:8px 0 8px 22px;border-bottom:1px solid var(--line);position:relative}.ix .kt li::before{content:"";position:absolute;left:2px;top:19px;width:10px;height:1px;background:var(--acc-ink)}
+.ix .meta a{color:var(--acc-ink);text-decoration:underline;text-underline-offset:3px}
+.keyd{margin-top:clamp(40px,5vw,64px)}
+@media(max-width:760px){.ix{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr">
+  <div class="hl">
+    <a class="logo" href="#home" aria-label="Mahe, home"><span class="lm"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V7l10 11L26 7v14.5c0 3.6-2.4 5.5-5.2 5.5-2.6 0-4.5-1.7-4.8-4.2"/></svg></span><span>Mahe</span></a>
+    <span class="crumb" id="crumb" aria-live="polite"></span>
+  </div>
+  <nav aria-label="Main" id="nav" class="seg"><span class="ind" id="ind" aria-hidden="true"></span><a href="#home" data-p="home">Home</a><a href="#work" data-p="work">Work<sup>6</sup></a><a href="#about" data-p="about">About Me</a><a href="#contact" data-p="contact">Contact</a></nav>
+  <div class="hr">
+    <button class="tgl" id="tgl" type="button" aria-label="Switch to dark mode"><span class="tgl-dot"></span></button>
+    <a class="hbtn" href="#contact">Let's talk <i aria-hidden="true">→</i></a>
+    <button class="mbtn" id="mopen" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-label="Menu">
+  <nav><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <small>mahejabeen0211@gmail.com</small>
+</div>
+
+<div id="main">
+<!-- HOME -->
+<main class="view" id="v-home">
+  <section class="wrap intro">
+    <div class="hp">
+      <p class="avail"><span class="dot"></span>Applying for Master's programmes, winter 2027/28 · <span data-clock></span> IST</p>
+      <h1 class="stmt hh">Making complex products <br>feel <em>clear.</em> <span class="badge" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 25V7l10 11L26 7v14.5c0 3.6-2.4 5.5-5.2 5.5-2.6 0-4.5-1.7-4.8-4.2"/></svg></span></h1>
+      <div class="hdiv" aria-hidden="true"></div>
+      <p class="hlead">Hi! I'm <em>Mahe Jabeen</em>, a UX Lead and Senior Product Designer with 9+ years of experience shaping enterprise platforms, fintech and AI-powered products.</p>
+      <p class="hi2">SUS score up from 68 to 91 at ABB, engagement up 33% at Avishkaar, and a kitchen display used by restaurants at OneDine.</p>
+      <p class="cos"><span class="mut">Currently @</span><b><i class="co" style="--c:#5B45D6">S</i>Sakhatech</b><span class="sep">|</span><span class="mut">Previously @</span><b><i class="co" style="--c:#A9502A">L</i>LearnCab</b><span class="plus">+</span><b><i class="co" style="--c:#6B5239">P</i>Postpositives</b></p>
+      <div class="hacts"><a class="hbtn2 scrolllink" href="#featured-work">Explore selected work <i aria-hidden="true">↓</i></a></div>
+      <a class="scrollcue scrolllink" href="#featured-work" aria-label="Scroll to selected work"><span class="mouse"><i></i></span><span class="chev"></span></a>
+    </div>
+  </section>
+
+  <section class="wrap proof" aria-label="Experience and impact">
+    <div><b>9+</b><span>Years of product design experience</span></div>
+    
+    <div><b>68 → 91</b><span>ABB usability score (SUS), reported by the client</span></div>
+    <div><b>4</b><span>Connected products designed for one restaurant platform</span></div>
+    <div><b>+33%</b><span>Avishkaar: reported engagement increase</span></div>
+  </section>
+
+  <section class="wrap blkhome" id="featured-work">
+    <div class="lrow"><h2 class="lbl">Selected work</h2><a class="ul" href="#work">All work</a></div>
+    <div class="feat" id="featured"></div>
+  </section>
+
+  <section class="wrap blkhome">
+    <div class="lrow"><h2 class="lbl">More work</h2><a class="ul" href="#work">See all work</a></div>
+    <div class="index" id="index"></div>
+  </section>
+
+  <section class="wrap blkhome how">
+    <div class="lrow"><h2 class="lbl">How I work</h2></div>
+    <p class="say">Good design is more than a polished screen. It is the result of understanding the problem, making trade-offs visible, and helping people <em>move forward together</em>.</p>
+    <div class="hw">
+      <div><span class="n">01</span><h3>Start with the problem, not the interface.</h3><p>Use discovery, stakeholder conversations, research and usability testing to understand what people are trying to do, and where the experience gets in their way.</p></div>
+      <div><span class="n">02</span><h3>Make complexity easier to navigate.</h3><p>Work on information hierarchy, workflows and interactions that help people find what matters across enterprise dashboards and operational tools.</p></div>
+      <div><span class="n">03</span><h3>Build patterns teams can keep using.</h3><p>Create design systems, component libraries and documentation that help teams work consistently without solving the same problem repeatedly.</p></div>
+      <div><span class="n">04</span><h3>Bring people into the decision.</h3><p>Collaborate with product managers, engineers and stakeholders, explain design rationale and mentor designers through critique.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap blkhome two">
+    <h2 class="lbl">About</h2>
+    <div>
+      <p class="say">I'm a UX Lead and product designer who enjoys bringing <em>clarity</em> to complex problems.</p>
+      <a class="ul" href="#about">More about me</a>
+    </div>
+  </section>
+</main>
+
+<!-- WORK -->
+<main class="view" id="v-work">
+  <section class="wrap ph">
+    <h1 class="big">Work<sup>6</sup></h1>
+    <p class="pintro">Case studies from enterprise platforms, AI products, restaurants, classrooms and communities. Each one owned end to end as UX Lead.</p>
+    <div class="tabs" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="wgrid"></div>
+    <div class="lrow mw"><h2 class="lbl">More work</h2></div><div class="index" id="morework"></div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main class="view" id="v-about">
+  <section class="wrap ph">
+    <p class="lbl">About</p>
+    <h1 class="big">Mahe Jabeen</h1>
+    <div class="ab">
+      <figure class="por"><img src="../img/b873e3ab72.jpg" alt="Mahe Jabeen at Figma Config India" style="width:100%;height:100%;object-fit:cover;display:block"><figcaption>UX Lead · Senior Product Designer</figcaption></figure>
+      <div class="abtx">
+        <p class="say">I'm a UX Lead and product designer who enjoys bringing <em>clarity</em> to complex problems.</p>
+        <p>Over the past 9+ years, I've worked across enterprise B2B platforms, fintech, AI-powered products, edtech and consumer experiences. My work spans the full design process, from understanding business and user needs to defining product structure, designing interactions and supporting implementation.</p>
+        <p>Beyond hands-on design, I have mentored 3 designers on in-house projects: how to make design decisions and stand by them, and how to use AI while still deciding as a designer. I present designs to clients and stakeholders myself, explaining why each one was chosen and what difference it can make.</p>
+        <p>I believe good design is not just about creating intuitive interfaces. It's about understanding the problem, making thoughtful decisions and building experiences that work for both people and businesses.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap blk"><h2 class="lbl">Experience</h2>
+    <ol class="cv">
+      <li class="cur"><span>2021 – now</span><b>UX Lead / Senior Product Designer</b><span>Sakhatech Information Systems Pvt. Ltd.</span>
+        <ul class="role">
+          <li>Leading product design across multiple B2B and B2C products in enterprise, fintech, AI and restaurant technology</li>
+          <li>Guiding design direction across multiple product experiences</li>
+          <li>Mentored 3 designers on in-house projects</li><li>Presenting designs to clients and stakeholders: why each was chosen and what difference it can make</li>
+          <li>Establishing reusable design systems and improving design consistency</li>
+          <li>Collaborating with product, engineering and business stakeholders</li>
+          <li>Supporting design quality from discovery through implementation</li>
+        </ul></li>
+      <li><span>2018 – 2021</span><b>Senior UX/UI Designer</b><span>Nulurn Edutech (LearnCab)</span></li>
+      <li><span>2017 – 2018</span><b>Trainee UI/UX Designer</b><span>Postpositives Social Media LLP</span></li>
+    </ol>
+  </section>
+  <section class="wrap blk" id="how-i-lead"><h2 class="lbl">How I lead</h2><div>
+    <div class="caps three">
+      <div><h3>Designers go first</h3><p>When I guide designers, I ask them to make their own version first, before I share mine.</p></div>
+      <div><h3>I ask why</h3><p>I ask them why they chose that approach, so the reasoning is clear and we can discuss it.</p></div>
+      <div><h3>We check the requirements</h3><p>Together we check whether the design actually meets the requirements, then improve it.</p></div>
+    </div>
+    <p class="ledn">I have mentored 3 designers on in-house projects, I run regular design reviews, and I present designs to clients and stakeholders myself. I also led my team for my final year project in college.</p>
+  </div></section>
+  <section class="wrap blk" id="education"><h2 class="lbl">Education</h2><div>
+    <ol class="cv">
+      <li><span>2012 – 2016</span><b>Bachelor of Engineering, Computer Science and Engineering</b><span>KNS Institute of Technology, Bengaluru (Visvesvaraya Technological University)</span></li>
+    </ol>
+    <div class="fyp">
+      <p class="lbl">Final year project · Best Engineering Project Award 2015–16</p>
+      <h3>Privacy Policy Inference of User-Uploaded Images on Social Networking Sites</h3>
+      <p>A team project that I led. It was about protecting people's privacy for the pictures they upload to social networks, by suggesting privacy settings for each image. It won my college's Best Engineering Project Award for 2015–16. As I remember, it was built with HTML, CSS and some Java.</p>
+      <p><a class="ul" href="../privacy-demo/">Try a small concept demo of the idea →</a> <span class="fypn">Built in 2026 with AI help. Not the original 2016 code.</span></p>
+    </div>
+    <p class="ledn"><b style="color:var(--ink)">Why this matters in my design work:</b> because I studied engineering, I understand how products are built. That helps me talk with technical teams and understand their constraints better.</p>
+    <p class="ledn">Computer Science subjects I studied include C and C++ programming, data structures, algorithms, Java and J2EE, web programming, databases, operating systems, computer networks, software engineering, software testing and computer graphics.</p>
+  </div></section>
+  <section class="wrap blk"><h2 class="lbl">Leadership and capabilities</h2>
+    <div class="caps">
+      <div><h3>Product strategy</h3><p>Translating business goals and user needs into product direction.</p></div>
+      <div><h3>UX execution</h3><p>Research, information architecture, user flows, prototyping and usability testing.</p></div>
+      <div><h3>Design systems</h3><p>Building scalable components, patterns and design foundations.</p></div>
+      <div><h3>Design leadership</h3><p>Mentoring designers, facilitating critique and improving team collaboration.</p></div>
+    </div>
+  </section>
+  <section class="wrap blk"><h2 class="lbl">Beyond screens</h2><div class="bys"><figure><img src="../img/522758c2e5.webp" alt="Crocheted bag, mesh top and hat" loading="lazy"><figcaption>Bags, garments and hats I crochet from my own patterns</figcaption></figure><div><p class="say">A pattern is a <em>system.</em></p><p>Away from the screen, I crochet. Small repeated stitches add up to something whole, and changing one rule in the pattern changes the whole piece. It is the same thinking I bring to design systems.</p></div></div></section>
+  <section class="wrap blk"><h2 class="lbl">Toolkit</h2>
+    <p class="tools">Figma <i>·</i> Adobe Creative Cloud <i>·</i> ProtoPie <i>·</i> Miro <i>·</i> Claude <i>·</i> ChatGPT <i>·</i> Jira <i>·</i> Zeplin</p>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main class="view" id="v-contact">
+  <section class="wrap ph">
+    <p class="lbl">Contact</p>
+    <h1 class="big">Let's connect.</h1>
+    <p class="pintro"><strong>Reviewing my application?</strong> I'm applying for Master's programmes in Human-Computer Interaction, UX design and digital media for winter 2027/28. I'm happy to answer any question about my work, my degree or my projects.</p>
+    <div class="cg">
+      <div><p class="lbl">Email</p><p class="mailbig">mahejabeen0211@gmail.com</p><button class="copy" type="button" data-v="mahejabeen0211@gmail.com">Copy email</button></div>
+      <div><p class="lbl">Status</p><p><span class="dot"></span>Applying for Master's programmes, winter 2027/28.</p><p class="lbl" style="margin-top:24px">Local time</p><p><span data-clock></span> IST</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- CASE STUDY (filled by js/app.js) -->
+<main class="view" id="v-case"></main>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button class="lbx" id="lbclose" type="button">Close</button><button class="lbn" id="lbprev" type="button" aria-label="Previous image">←</button><figure><div class="lbsc"><img id="lbimg" alt=""></div><figcaption id="lbcap"></figcaption></figure><button class="lbn" id="lbnext" type="button" aria-label="Next image">→</button></div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <a class="fcta" id="fcta" href="#contact"><span class="lbl">Admissions or faculty?</span><span class="fbig">Get in touch <i>→</i></span></a>
+    <div class="fbot"><span>© 2026 Mahe Jabeen</span><span></span><a class="ul" href="#top" id="totop">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+/* CONTENT: every project, service and process step on the site.
+   Edit text here; the pages rebuild from it automatically.
+
+   P   = projects (case studies). Fields:
+         id     url slug, page lives at #work-<id>
+         n      project name          tag   one-line headline
+         cat, year, ind (industry), client, dur (duration)
+         vb     legacy colour (unused in current theme)
+         m      which illustration to draw (key of M in mocks.js)
+         feat   1 = featured on Home (order is set in app.js)
+         lead   overview paragraph
+         stats  [[big number, label], ...]   (optional)
+         prob   {intro?, items:[...], brief?}
+         sol    [[group heading, [bullets]], ...]
+         feats  [[name, text], ...]  (optional, key UX solutions)
+         list   [...]               (optional, challenges list)
+         chal   [paragraphs]        out [[title, text], ...]
+   ic  = service icons (SVG paths)
+   S   = services  [icon key, title, [bullets]]
+   ST  = process steps [title, text] */
+const P=[
+{id:"abb",n:"ABB",tag:"Unifying HR and operations data",cat:"UI / UX Design",year:"2023",ind:"Enterprise B2B Platform",client:"ABB",dur:"5-week sprint, then finance",role:"UX Lead",scope:"HR and operations, then a finance module",vb:"#6B5239",m:"abb",feat:1,
+card:{label:"Enterprise platform",title:"Bringing clarity to complex enterprise data.",desc:"Redesigned a fragmented workforce and operations dashboard, helping teams access critical data, understand insights and navigate workflows more efficiently."},
+lead:"ABB's HR and Operations teams managed large volumes of workforce and operational data across disconnected tools, with no unified view and no consistent design system. Admins navigated between modules and pieced data together by hand. I was brought in as UX Lead to redesign it in a five-week sprint.",
+
+prob:{items:["No unified dashboard: KPIs, graphs and operational data lived in separate, disconnected modules","Admins scrolled extensively to reach information they needed many times a day","Graphs and data never visible together, so every comparison meant switching screens","Time spent switching views instead of acting on insights","No consistent design system across internal admin tools; every module felt different"],brief:"The brief: all critical data, graphs and KPIs in a single viewport, without scrolling. Every admin's most important information above the fold, always."},
+secs:[
+ {h:"Research & discovery",intro:"Three inputs fed one design goal: what each admin role needs to see first.",dia:"abb-research"},
+ {h:"Information architecture",dia:"abb-ia",items:["Strict information hierarchy surfaces each admin type's most-used data above the fold","Bento-style grid organises data into instantly scannable zones, replacing scrollable lists"]},
+ {h:"Data visualisation system",dia:"abb-dataviz",items:["Chart types chosen for how admins scan operational data, not by charting convention","Data density balanced with clarity: everything visible, every element earning its place","Built for the large desktop monitors used in enterprise admin environments"],shots:[1]},
+ {h:"Design system & handoff",dia:"abb-ds",items:["Extended ABB's existing design system, keeping brand consistency while solving new layout problems","Standardised UI patterns across all modules so future work builds on a shared foundation"]}
+],
+chal:["Information density. Fitting all critical data into one viewport with zero scrolling meant every element had to earn its place: no decoration, no defaults. Every layout pattern was designed from first principles in five weeks."],
+out:[["Usability","SUS score rose from 68 to 91, as reported by the client."],["Client approval","Presented to and approved by the client: all critical KPIs in one view, without scrolling."],["Repeat work","The client came back to me for the finance module."]]},
+{id:"avishkaar",n:"Avishkaar",tag:"From zero screens to a financial intelligence experience built around clarity, analysis and trust",cat:"UI / UX Design",year:"2023–2024",ind:"B2B financial intelligence",client:"Avishkaar AI",dur:"2+ years",role:"UX / Product Design",scope:"Greenfield product · AI-assisted research",vb:"#1f6f5c",m:"chat",feat:1,
+card:{label:"AI & Fintech",title:"Building an AI-powered financial intelligence experience from zero to one.",desc:"Designed a financial research platform from the ground up, including analytical workflows, financial data experiences and an AI chatbot designed around transparency and trust."},
+lead:"Avishkaar is a B2B financial intelligence platform for investment managers and analysts, bringing insights from SEC filings, earnings reports and market data into their research workflows. The engagement began as a short assignment with a small set of reference screens. Following the initial design work, the client extended the engagement to more than two years. With no existing product or design system to build on, I helped shape the experience from the ground up, including the AI chatbot at its core. The UX direction also helped shape the product vision and supported investor conversations.",
+stats:[["33%","engagement increase after launch"],["22%","lower bounce rate after a later release"],["0 → 1","greenfield product: no screens, no system"],],
+prob:{intro:"Powerful backend capabilities, but no user experience to match. Investment managers and analysts need precision: ambiguity, misleading visualisations and wasted time can quickly undermine confidence.",items:["No existing product foundation: no established screens, interaction patterns or design system","Early modules were fragmented, with no consistent interaction model or navigation","Information hierarchy buried critical context while giving secondary data too much prominence","The AI chatbot, the product's core differentiator, had no established UX direction, trust patterns or error states","Without shared design foundations, each screen risked becoming an independent design decision"],brief:"If a visualisation is even slightly misleading, these users catch it and can lose confidence in the whole product."},
+secs:[
+ {h:"Foundation & information architecture",intro:"I rebuilt the information architecture around user tasks rather than backend structure, simplifying navigation while preserving access to analytical depth.",items:["Organised the experience around research tasks and the information analysts need to find","Used progressive disclosure to keep primary workflows clear while revealing complexity in context","Designed desktop-first for data-intensive work, with layouts intended to scale across device sizes"],dia:"av-flow"},
+ {h:"Financial workflow design",intro:"The platform needed to make complex financial information easier to discover, review and compare without hiding the depth analysts rely on.",items:["Designed report browsing and advanced filtering across SEC filings and earnings data","Supported research workflows including comparative filing analysis, prediction modelling and portfolio tracking","Applied progressive disclosure to complex forms so users could focus on the task at hand","Designed clear confirmation patterns for irreversible actions"],shots:[7,2,3,1]},
+ {h:"AI chatbot: trust as a design requirement",intro:"The chatbot was the product's core differentiator, so the experience needed to make AI assistance useful without asking analysts to accept a black box.",items:["Designed the conversation interface, response formatting, source citations and error states from scratch","Made source context visible alongside AI responses so users could inspect where information came from","Used confidence indicators and clear uncertainty handling rather than presenting every answer as definitive","Positioned AI as a co-pilot, not an oracle: the analyst remains responsible for interpretation","Used AI tools during design to pressure-test edge cases and ambiguous queries"],shots:[8,9],dia:"av-trust"},
+ {h:"Design system & visual language",intro:"I established a scalable component library and visual language to support future feature development and consistency across dense financial workflows.",items:["Created reusable components and design tokens to support future feature velocity","Used a green-led palette to communicate growth and financial credibility","Defined semantic success, warning and error colours for states where data mistakes carry consequences","Tuned typography for scanning dense financial information","Designed with WCAG AA accessibility considerations across modules"],dia:"av-system"}
+],
+chal:["Designing for trust in an AI product used for financial decisions. If users don't trust the source, they won't act on the insight; if they don't trust the AI's confidence, they won't use the chatbot. Every element had to earn trust through transparency, not claim it through aesthetics.","Second: reducing cognitive load while keeping the depth professionals demand. Simplifying for novices would have insulted the real users. The design had to be clear to experts, not simple for beginners."],
+out:[["Engagement","Engagement rose 33% after launch, and bounce rate fell 22% after a later release. Both were measured in the client’s analytics."],["Engagement extended","The initial short engagement extended to more than two years."],["Foundation","The product went from a greenfield starting point to a defined UX direction and a reusable design foundation."]]},
+{id:"onedine",n:"OneDine",tag:"Four web products, one restaurant operating system",cat:"UI / UX Design",year:"2022–2023",ind:"Restaurant Technology",client:"OneDine",dur:"1.5 years",role:"UX Lead",scope:"MWeb · TWeb · KDS · Waitlist",vb:"#e2553a",m:"kds",feat:1,cover:0,
+card:{label:"Restaurant technology",title:"Designing one connected experience across restaurant operations.",desc:"Designed four connected products for diners, restaurant staff, kitchen teams and hosts, with a unified design system across the experience."},
+lead:"OneDine is not a booking app. It is a full restaurant operating system spanning four web products, four user types and four very different environments. Over 1.5 years as UX Lead I designed all four products. Before touching a screen I ran a full UX audit and a competitive analysis against OpenTable, Resy, Yelp and Toast. Each product got its own design brief, because each had its own user, environment and definition of failure.",
+stats:[["4","connected products: consumer app, staff tablet, kitchen display, waitlist"],["1","shared design system across all four"]],
+prob:{intro:"The existing platform treated every product as a variation of one interface. A diner choosing where to eat has ten minutes and a phone. A kitchen team during Friday dinner service has ten seconds and a wall-mounted screen. Designing them the same way is a fundamental UX failure.",items:["<b>MWeb:</b> confusing navigation, friction-heavy booking and ordering, weak trust signals, poor mobile experience","<b>TWeb:</b> ordering flows too complex for servers managing several tables under pressure","<b>KDS:</b> an information hierarchy built like a consumer app, not an operational tool","<b>Waitlist:</b> no clarity for hosts juggling walk-ins, reservations and table turns","Across all four: no design system connecting any of them"]},
+secs:[
+ {h:"KDS · Kitchen Display System",note:"The strongest design output in the project, singled out by the client during the project review.",items:["High contrast, readable at distance under harsh kitchen lighting","Hierarchy driven by urgency and timing: what needs attention first is seen first","Order status, timing and tickets visible at a glance, with no scrolling or navigation","Fewer errors and miscommunications between front of house and kitchen"],shots:[3]},
+ {h:"MWeb · Consumer ordering",note:"In surveys and interviews, users named a complicated modifiers flow and checkout among their top pain points. The client also gave feedback on calls every day, and the modifier screen, with its nested selections, went through a lot of rework.",items:["Mobile-first, thumb-friendly navigation and discovery for on-the-go decisions","Fewer booking and ordering steps by removing unnecessary decision points","Smart filters (cuisine, occasion, dietary needs, price) without cluttering the primary path","Stronger trust signals: verified badges, review counts, high-quality imagery","WCAG 2.1 AA compliance throughout"],shots:[15,4,13]},
+ {h:"TWeb · Staff tablet ordering",items:["Speed and clarity over feature richness for servers in live service","Large touch targets for fast-moving hands","Every flow learnable in under a minute, since servers cannot stop to read documentation","Simpler table management and order changes: fewer taps, faster decisions"],shots:[11,9,14]},
+ {h:"Waitlist · Table occupancy",intro:"Redesigned the Waitlist screens with visual representations of table occupancy, making it easier to see which tables were occupied and understand the current seating situation.",shots:[12]},
+ {h:"One design system across all four products",intro:"The first unified design system across MWeb, TWeb, KDS and Waitlist connected four distinct web products while allowing each experience to respond to its own users and environment."}
+],
+chal:["Building one design system that adapts to four completely different contexts without losing the surface-specific rigour that made each work.","A mistake in the consumer app is an inconvenience. A mistake on the KDS during Friday service is an operational failure that affects every table. That asymmetry of stakes shaped every decision in the engagement."],
+out:[["KDS recognition","Cited by the client as the strongest output, and used by restaurants. The client said their stakeholders really liked it."],["Design system","The first unified system across all four surfaces, a consistent foundation for the product team."]]},
+{id:"modo",n:"MODO AI",tag:"UX for an AI-powered SaaS platform",cat:"UI / UX Design",year:"2022",ind:"AI product · SaaS · B2B",client:"Modo AI",dur:"3 weeks",role:"Senior UX Designer",vb:"#7a4fd0",m:"table",
+lead:"The client arrived with functional screens that had never been designed. The brief was not to iterate but to start over: moodboards, style definition and a full redesign of a heavily table-driven, data-dense platform.",
+prob:{items:["Initial screens were functional but had no design foundation","Feature depth buried under complexity that slowed onboarding for everyone","No clear entry path for non-technical users; the product felt like it needed training","Advanced configuration mixed into primary flows, adding noise for most users","No consistent interaction model; each feature felt like a different product","Heavy tables and data visualisation that the existing approach handled poorly","AI outputs had no trust design; users couldn't tell sourced from generated"]},
+sol:[["Style & visual direction",["Started with moodboards, not wireframes, to reset expectations the old screens had set","Explored several directions before settling on a clean, structured, high-density B2B language","Colour system, type scale and component language built from scratch"]],["Data visualisation & tables",["Table components redesigned for high-density data that stays scannable","Graphs redesigned in the new visual style, explored on the working board","Progressive disclosure on complex views: summary first, detail in context"]],["Component library & handoff",["Component library kept consistent across the redesigned screens","Design handoff to developers with annotations and notes"]]],
+chal:["The table and data-visualisation redesign in three weeks. Tables are where most SaaS products look undesigned; getting density right meant rebuilding every table pattern."],
+out:[["Delivered","A moodboard, a style guide, redesigned screens and graphs, and a component library."]]},
+{id:"teachers-table",site:"https://theteacherstable.org/",cover:7,card:{label:"EdTech",title:"Designing for educators who don't have time to learn new tools.",desc:"Hand sketches first, then screens tested with teachers at every step. Responsive from the start, for computers and phones."},pre:{h:"More sketches",intro:"Drawn by hand before any wireframe: the role picker, resource detail and community tables.",shots:[4,5,6]},n:"The Teacher's Table",tag:"Designing for educators who don't have time to learn new tools",cat:"UI / UX Design",year:"2024–2025",ind:"EdTech Professional Learning",client:"The Teacher's Table",dur:"1.5 years",role:"Senior UX Designer",vb:"#d64f86",m:"bins",
+lead:"An edtech platform giving educators the professional learning resources and support to teach all students, bridging research and classroom practice. Its users are experts in their subject, not in technology. If the interface needs learning, teachers won't use it. As Senior UX Designer I led the complete design, from the first client conversation to final screens.",
+stats:[["4","user roles: Teacher, School, District, Admin"],["WCAG AA","guidelines followed across core features"]],
+prob:{items:["Tools assumed teachers had time to learn new conventions; most use the platform between classes on a phone or tablet","Classroom management, content creation and progress tracking were separate, disconnected flows","Mobile was an afterthought, not designed for real conditions of use","Accessibility was missing, a serious gap for inclusive classrooms","High drop-off on first use; too much orientation before anything useful"]},
+sol:[["Approach",["Testing sessions with teachers across grade levels about real daily workflows, not assumed personas","The core journey mapped as lesson prep, delivery, assessment and feedback, with the IA built around it","Mobile-first: every interaction thumb-reachable, every workflow done on a tablet in under 2 minutes","Classroom, content and progress joined into one flow with no context switching","Usability tested with real teachers at each iteration; any confusing flow was redesigned before moving on"]]],
+feats:[["Bins","Visual, Pinterest-like curation so teachers can collect, reuse and share resources, cutting time spent searching and reorganising."],["Featured Content","Curated, trusted resources that solve discovery without adding noise."],["Community Table","Structured peer discussion, so professional learning happens inside the workflow."],["Integrated Chat","Real-time and async messages tied to content, so context is never lost."],["R&R: Resources & Recognition","Recognition for meaningful contributions that motivates without gamifying, the hardest design problem on the project and a brief the client had struggled to define."]],
+chal:["The hardest challenge was genuine simplicity, not simplified features. Teachers are capable professionals who have been burned by tech that promised to save time and doubled their workload. Every decision had to respect their time as well as their intelligence.","It also meant joining three previously separate workflows without overwhelming people used to each, and designing mobile-first in a market built desktop-first. Teacher trust is earned through speed and clarity, and it is only given once."],
+out:[["Delivery","Multiple design directions presented; the final one chosen in collaborative review, on a scalable design system."],["Live site","I also animated the hero section of the live site, theteacherstable.org."],["Validation","Tested with real teachers at every stage, so decisions rest on observed behaviour."]]},
+{id:"quantilus",cover:4,n:"Quantilus",tag:"A new website, designed from scratch to build",cat:"UI / UX Design",year:"2021",ind:"Corporate B2B Web (AI & Big Data)",client:"Quantilus",dur:"12 weeks",role:"Senior UX Designer",vb:"#2a1a33",m:"web",
+lead:"Quantilus provides AI and big data services to enterprises. It had no website, so I designed one from scratch, from a competitor audit to the final build.",
+sol:[["What I did",["Audited competitor websites to see how others position their AI services, then wireframed the homepage","Explored the logo in different colours, built a style guide, and designed the final homepage through to build"]]],
+out:[["Result","A new website, built on a new style guide."]]},
+{id:"om-sanatani",n:"Om Sanatani",tag:"A digital space for cultural identity and community",cat:"UI / UX Design",year:"2022",ind:"Community · Temple events & camps",client:"Om Sanatani",dur:"1 year",role:"Senior UX Designer",vb:"#74AC5C",m:"events",
+lead:"A consumer community platform for cultural, devotional and social content, serving people across the full range of digital literacy, from experienced mobile users to first-time ones. Mobile-first, optimised for lower-end devices and variable connectivity. The app serves four roles, each with its own flows: volunteers, organisers, publishers and admins. As Senior UX Designer I led the audit, user-flow definition and application design.",
+prob:{items:["IA built on content categories, not on moments of use","Rich content that discovery failed to surface","A wide literacy range: welcoming to first-time users without feeling basic to experienced ones","Lower-end Android devices with limited, variable connectivity","Community features separated from content instead of living in context"]},
+sol:[["Approach",["Content-led IA organised around moments of use: daily ritual, events, discovery and community","Progressive complexity in every flow: simple entry for new users, depth for experienced ones","Community woven into content flows so social interaction happens in context"]]],
+chal:["Serving both ends of a wide digital-literacy spectrum, in the same interface at the same time, without condescending to experienced users or overwhelming new ones. Most platforms pick one user type; this one had to work for both."],
+out:[["Centralised information","Temple and camp information gathered in one place, with better visibility for organisers."],["Cultural fit","A culturally sensitive yet modern UX, balancing usability, trust and context."]]},
+{id:"whitestone",site:"https://www.whitestonebranding.com/",n:"Whitestone Branding",tag:"Identity and digital design for a merchandising brand",cat:"Web Design",year:"2025",ind:"Marketing & Merchandising Website",client:"Whitestone Branding",dur:"2 weeks",role:"Senior UX Designer",vb:"#1d1d1d",m:"brand",
+lead:"Whitestone is a creative merchandising company offering branded products, kitting, awards, fulfilment and e-commerce. The site had to present a highly visual, multi-service brand in a way that felt cohesive, scannable and conversion-driven. As Senior UX Designer I led the audit, visual direction, style guide and UI design.",
+prob:{items:["The breadth of services made it hard to grasp Whitestone's full capabilities quickly","Visual storytelling didn't reflect the brand's creative, premium, modern positioning","Unclear hierarchy across many service categories","A need to balance inspiration with clear business communication","No strong visual or emotional hook to draw visitors deeper"]},
+sol:[["Approach",["UX audit to find gaps in hierarchy, consistency and flow","Moodboards defining a bold, creative yet professional direction","Style guide covering typography, colour, spacing and layout, buttons, CTAs and component behaviour","An image-led homepage introducing capabilities through strong imagery and short copy","Service categories in clear modular sections, with imagery of real products and craft","CTAs that guide naturally toward inquiry and contact"]]],
+chal:["Letting a highly visual brand shine without overwhelming users: presenting many services as one story, and keeping the site expressive while still bringing in leads, with one consistent UI across design, fulfilment, awards and merchandise."],
+out:[["Identity","A cohesive, modern visual identity aligned with the brand."],["Clarity","Diverse capabilities presented clearly, with better scannability and navigation."],["Trust","A visually engaging experience that encourages exploration."]]}
+,
+{id:"learncab",n:"LearnCab",tag:"Mobile app and social media design for an e-learning platform",cat:"UI / UX Design",year:"2018–2021",ind:"E-learning · CA, CS & CMA courses",client:"Nulurn Edutech (LearnCab)",dur:"2 years 9 months",role:"Senior UX/UI Designer",vb:"#1a73e8",m:"web",
+lead:"LearnCab is an e-learning platform for students preparing for the CA, CS and CMA exams in India, with video lectures, notes and quizzes. As Senior UX/UI Designer I designed the mobile app and created the social media posts and web banners for course launches and live classes.",
+sol:[["Mobile app",["Onboarding redesign","Course home: each exam paper as a card, so students find their subject fast","Chapter lists that show how many lectures each chapter has"]],["Social media and marketing",["Posts and stories for live classes and course launches","Web banners for the website and app stores","Course notes and learning materials laid out in Adobe InDesign"]]],
+out:[["Onboarding","I redesigned the onboarding flow. It contributed to a 35% drop in onboarding drop-off, measured by the LearnCab marketing team in Google Analytics."],["Iteration","The website and social posts went through many rounds of iteration. The goal was to reach CA, CS and CMA students with a more visual, creative way of learning, so I added visuals, as in the mobile screens shown. My manager approved the designs, and results were tracked in Google Analytics."]]},
+{id:"playgrid",card:{label:"Sports · Ongoing",title:"Giving every role in a sports tournament its own view.",desc:"As UX Lead I proposed role-based views to the team and mentored a junior designer. Real users loved the animations and landing pages."},pre:{h:"Mobile app",note:"The mobile app for following a tournament: the live match comes first, then the points table, matches, scorecards and player stats.",shots:[6]},n:"PlayGrid",tag:"Running sports tournaments from fixtures to final score",cat:"UI / UX Design",year:"2026",ind:"Sports tournament management",client:"PlayGrid",dur:"Ongoing, since October 2026",m:"abb",visual:1,
+lead:"A platform for running sports tournaments end to end. Organisers set up events and fixtures, run live matches from a match control console, and follow every player through analytics. The screens below cover player management, tournaments for each sport, player analytics and the spectator websites, on desktop and mobile.", out:[["Leadership","As UX Lead I proposed role-based views to the team before any redesign, then guided a junior designer I mentored, who designed for another user role, on making design decisions and standing by them."],["Status","Design is ongoing. When we showed the role views to real users, they loved the animations and landing pages. The client liked the concept and the visuals."]]}
+];
+
+const ic={lead:'<path d="M4 20l6-6 4 4 6-8"/><circle cx="20" cy="6" r="2"/>',res:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',sys:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',team:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 20c0-2.6 1.5-4.5 3.5-4.5S21 17.4 21 20"/>'};
+const S=[["lead","End-to-end design leadership",["Own the full process, from discovery workshop to final dev handoff","Lead stakeholder interviews and client briefings from day one","Run regular design reviews to keep delivery on track","Use AI tools like Claude to audit briefs and pressure-test decisions"]],["res","Research & strategy",["Plan and run user interviews, usability tests and UX audits","Build journey maps and opportunity frameworks that align the team","Turn raw research into clear design direction, not a report nobody reads","Use Claude and ChatGPT to synthesise large research sets in half the time"]],["sys","Design systems & scalable UX",["Build component libraries that work across product lines and teams","Standardise UI patterns and interaction models in multi-module products","Audit systems for inconsistencies and accessibility gaps","Set foundations future designers and developers can build on"]],["team","Stakeholder & team leadership",["Present design decisions to senior stakeholders and C-suite clients","Manage competing feedback without losing design integrity","Mentor junior and mid-level designers","Prepare stakeholder reports and design rationale faster with AI"]]];
+
+
+const ST=[["Discover & align","Before a single wireframe: stakeholder interviews, UX audits and competitive analysis. I need the problem space, business context and the user's mental model first."],["Frame & define","Research becomes direction the whole team can act on: journey maps, opportunity frameworks, IA. This is where alignment happens, and where projects fail if it's skipped."],["Design & validate","Wireframes, high-fidelity prototypes, usability testing, iteration. I build to test, not to impress. Qualitative research decides what ships."],["Deliver & scale","System documentation, Figma-to-dev handoff via Zeplin, sprint reviews, implementation review. I stay until it ships, and make the next feature faster than the last."]];
+
+/* IMG = real project screens (files in assets/work/). The first shot is the cover.
+   Each shot: [file, caption, shape]  shape: "w" wide desktop, "t" tall page, "p" phone.
+   Projects without an entry here show a schematic sketch from mocks.js instead. */
+const IMG={
+abb:[["abb-1.webp","Predictability, optimisation and simulation dashboard","w"],["abb-2.webp","Finance: long-term budget planning","w"],["abb-rej.webp","Rejected: every chart stacked in one long, scrolling page. HR and operations teams needed all their information without scrolling, so I moved to a bento grid.","t"],["abb-compare.webp","Rejected vs final, side by side, with what changed","d"]],
+onedine:[["onedine-1.webp","Consumer ordering site on desktop: menu and promotions","w"],["od-kds-prep.webp","KDS, prep station: live tickets with All, Started and Delayed filters, late items flagged, and item totals along the bottom","w"],["od-kds-build.webp","KDS, build station: the ticket grid with item totals along the top and an All Day switch","w"],["od-kds-expo.webp","KDS, expo station: order history, with one full order opened on the right","w"],["od-mod-1.webp","Modifiers, step 1: pick toppers in an open step while the other steps stay folded (final design, placeholder content)","t"],["onedine-6.webp","MWeb: mobile menu","p"],["onedine-7.webp","MWeb: menu with order bar","p"],["onedine-8.webp","MWeb: cart","p"],["onedine-9.webp","MWeb: payment","p"],["od-tweb-land.webp","TWeb: table order in landscape, with sent and pending items (placeholder content)","w"],["od-tweb-port.webp","TWeb: the same order screen in portrait (placeholder content)","p"],["onedine-12.webp","TWeb: table properties with floor plan","w"],["onedine-13.webp","Waitlist: queue with live table occupancy","w"],["od-mod-3.webp","Modifiers, step 3: every finished step shows what was chosen (final design, placeholder content)","t"],["od-tweb-mod.webp","TWeb: modifiers, with every choice listed on the right before adding to cart (placeholder content)","w"],["od-findings.webp","Research summary: what the app audit and user surveys showed, and what I did with it","d"],["od-research.webp","From my project audit: user surveys and interviews, with top pain points including a complicated modifiers flow","w"]],
+avishkaar:[["avishkaar-1.webp","Company overview with rating and SEC filings","w"],["avishkaar-2.webp","Trading signals and watchlist alerts","w"],["avishkaar-3.webp","Explore stocks by sector","w"],["avishkaar-4.webp","Earnings calendar","w"],["avishkaar-5.webp","Filings selector and AI chat session","w"],["avishkaar-rej.webp","Rejected: a landing screen full of suggestions. The client wanted users to start by asking their own question, the way most AI tools open, so I redesigned it.","w"],["av-search.webp","Redesigned search screen: the search box and Discover button come first, with suggested searches below","d"],["av-rating.webp","Final option: company rating with financial performance, financial position and bankruptcy tests","t"],["av-chat-graph.webp","AI chat: an answer shown as a graph, with chat history","w"],["av-chat-panel.webp","AI chat opened over a company page, with chat history","w"]],
+modo:[["modo-1.webp","Home: three steps to start, and every evaluation run at a glance","w"],["modo-2.webp","New evaluation: pick the LLMs to compare and upload a dataset","t"],["modo-3.webp","Evaluation results: scores for each model","t"],["modo-4.webp","Sign in","w"],["modo-board.webp","Working board: style guide, moodboard, homepage directions and graph explorations","d"]],
+"om-sanatani":[["om-0.webp","Home with today's events and memories, and community members near you on a map","w"],["om-r00.webp","{Volunteer} Home: people near you and today's timings","p"],["om-r01.webp","{Volunteer} Sanatanis near you, on a map","p"],["om-r02.webp","{Volunteer} Home: campaigns, posts and events","p"],["om-r03.webp","{Volunteer} Events: near by, local and volunteered","p"],["om-r04.webp","{Volunteer} Event detail: be a volunteer or apply for a job","p"],["om-r05.webp","{Organiser} Home: donations, news and posts, my events and polls","p"],["om-r06.webp","{Organiser} Home with a new message","p"],["om-r07.webp","{Organiser} Messages about events","p"],["om-r08.webp","{Organiser} Job applications from volunteers","p"],["om-r09.webp","{Publisher} Home","p"],["om-r10.webp","{Publisher} Posts: published, pending and rejected","p"],["om-r11.webp","{Publisher} Create menu: event, campaign, job, invoice or post","p"],["om-r12.webp","{Publisher} Create post","p"],["om-r13.webp","{Publisher} Post submitted, waiting for admin approval","p"],["om-r14.webp","{Publisher} Post detail with likes, comments and shares","p"],["om-r15.webp","{Publisher} Share a post","p"],["om-r16.webp","{Admin} Home: everything waiting for approval","p"],["om-r17.webp","{Admin} Pending organisers: check ID, then approve","p"],["om-r18.webp","{Admin} Pending volunteers","p"],["om-r19.webp","{Admin} Pending invoices","p"],["om-r20.webp","{Admin} Pending events","p"],["om-r21.webp","{Admin} Volunteers for an event","p"],["om-1.webp","Style guide: logo, colours, type and components","w"],],
+"whitestone":[["white-0.webp","Homepage hero","w"],["white-1.webp","Final homepage","t"],["white-2.webp","Style guide and UI kit","t"],["white-3.webp","Homepage wireframe, each section marked done","t"]],
+learncab:[["learncab-0.webp","Mobile app: onboarding, course home and chapter list","w"],["learncab-4.webp","Web banner: courses for CA, CS and CMA","c"],["learncab-5.webp","Social post: course launch","c"],["learncab-6.webp","Instagram story: live class","p"]],
+quantilus:[["q-research.webp","Competitor audit: how other companies position their AI services","w"],["q-wireframes.webp","Homepage wireframe","t"],["q-logo.webp","Logo iterations in different colours","t"],["q-style.webp","Style guide: typography, colours, icons, components, images, layout and logo","d"],["q-home.webp","Final homepage","w"],["q-home-mid.webp","Final homepage, below the hero","t"]],
+"teachers-table":[["teachers-1.webp","Learning guides","w"],["teachers-2.webp","Content builder: searching resources","w"],["teachers-3.webp","Chats: groups, direct messages and channels","w"],["teachers-4.webp","Resources home with new courses","t"],["teachers-sk1.webp","Sketch: who are you? Teacher, school, district or admin","w"],["teachers-sk3.webp","Sketch: resource detail","w"],["teachers-sk4.webp","Sketch: community tables","w"],["ttt-live.webp","Live homepage, theteacherstable.org","w"]],
+playgrid:[["playgrid-1.webp","Player analytics","w"],["playgrid-roles.webp","The role-based views I proposed: what each role needs to do, and which screens serve it","d"],["pg-players.webp","Admin: players, with approval status, groups and bulk actions","w"],["playgrid-5.webp","Tournaments, shown for table tennis. Each sport has its own colour theme, for example purple for badminton and lime for pickleball","w"],["playgrid-9.webp","Spectator website, shown for cricket: live and upcoming matches, results, points table, news and top players. Badminton and table tennis have their own themed versions","t"],["playgrid-draft.webp","My first draft: the cricket spectator website, generated in Figma Make from my concept","t"],["pg-mobile.webp","Home, live match, points table, matches, scorecard, stats and upcoming match","w"]]
+};
+
+const KEY={
+learncab:{thinking:"I did a competitive analysis of other learning platforms and thought about how learning could be made visually appealing for CA, CS and CMA students.",problem:"Too many new students dropped off during onboarding.",decision:"Make learning visual and easy to start, beginning with onboarding.",why:"The new flow contributed to a 35% drop in onboarding drop-off, measured by the LearnCab marketing team in Google Analytics."},
+abb:{a:0,b:2,lb:"Rejected direction",la:"Final",thinking:"The client did not like my first design: it felt empty and needed scrolling. In the second meeting I understood what they were looking for. Admins had to look through huge amounts of data with no filter options, and the important information sat somewhere further down the page.",problem:"Admins pieced data together across disconnected modules, and scrolled to reach what they needed many times a day.",decision:"Every critical KPI, graph and operational figure in one viewport, with no scrolling.",why:"For HR and operations I put gauges with the key figures in the header and moved to a bento grid, so the most-used data sits above the fold. The client was impressed and came back to me for the finance module."},
+avishkaar:{a:6,b:5,lb:"Rejected direction",la:"Final",thinking:"If analysts do not trust the source, they will not act on the insight. Making the product simpler for beginners would have failed the real users: it had to be clear to experts, not simple for novices. So trust had to come from transparency, not from a polished look.",problem:"Investment analysts will not act on an AI answer they cannot check.",decision:"Every AI answer shows where it came from and how confident it is.",why:"The AI is a co-pilot, not an oracle: the analyst stays responsible for the decision. I reviewed the designs with the client's product owner every day."},
+onedine:{a:1,thinking:"A mistake in the diner app is an inconvenience. A mistake on the kitchen display during Friday service affects every table. That gap in stakes meant each product needed its own brief, while one design system kept the four connected.",problem:"The old platform treated four very different products as one interface. A diner has ten minutes and a phone; a kitchen on Friday night has ten seconds and a wall screen.",decision:"Design each product for its own place of use, on one shared design system.",why:"OneDine first came to us for a redesign. When I started, the client really appreciated the approach, so we used it to design all 4 products. The kitchen display got high contrast and urgency-first ordering with no scrolling. The client appreciated it and said their stakeholders really liked it."},
+"teachers-table":{b:5,a:3,thinking:"Teachers are capable professionals who have been burned by tools that promised to save time and doubled their workload. The aim was real simplicity, not fewer features, and joining three separate workflows without overwhelming people used to each one.",problem:"Teachers use the platform between classes, with no time to learn a new tool.",decision:"Join classroom, content and progress into one simple flow, with no switching between tools.",why:"I designed every screen to be responsive from the start, so teachers can use it on a computer or a phone. I sketched every core screen by hand first, then tested the screens with teachers at each step."},
+playgrid:{a:5,thinking:"The draft had not thought about how each role uses the product. A scorer during a match, an auction operator and a fan following the score need different things, so one page for everyone slows everyone down. I proposed role-based views to the team before redesigning.",problem:"My first draft, generated in Figma Make from my ideas, was generic: one long page with everything on it, for every kind of user.",decision:"Give every role its own view: admins, auction operators, scorers, players, franchise owners and fans.",why:"Fans don't have to log in to watch a match or follow the auction bidding. Then I redesigned the screens, including how the spectator view should look. A junior designer I mentored worked alongside me, designing for another user role. I taught them how to make design decisions and stand by them, and how to use AI while still making the decisions as a designer."}
+};
+const MAIN=["abb","avishkaar","onedine","teachers-table","playgrid","learncab"];
+/* Embedded project screens so this single file works on its own */
+const IMGDATA={"abb-1.webp": "../img/d1e9cd126f.webp", "abb-2.webp": "../img/23ad2b4362.webp", "avishkaar-1.webp": "../img/db354aeb42.webp", "avishkaar-2.webp": "../img/3f9d25100c.webp", "avishkaar-3.webp": "../img/8029d02f7c.webp", "avishkaar-4.webp": "../img/8ee2f4bda8.webp", "avishkaar-5.webp": "../img/f30f71b847.webp", "onedine-1.webp": "../img/a8086364d5.webp", "onedine-10.webp": "../img/f938942be7.webp", "onedine-11.webp": "../img/cc4ebb21e0.webp", "onedine-12.webp": "../img/9b8949675d.webp", "onedine-13.webp": "../img/6b03736479.webp", "onedine-2.webp": "../img/118f49732c.webp", "onedine-3.webp": "../img/0ab7e34460.webp", "onedine-4.webp": "../img/30e7fdc659.webp", "onedine-5.webp": "../img/1a0df341c0.webp", "onedine-6.webp": "../img/e74028fdb5.webp", "onedine-7.webp": "../img/47dd9580c2.webp", "onedine-8.webp": "../img/23fbf81d7c.webp", "onedine-9.webp": "../img/c8efb7fe2c.webp", "playgrid-1.webp": "../img/6826028b0d.webp", "playgrid-2.webp": "../img/9df62676e4.webp", "playgrid-3.webp": "../img/a4eb0f0230.webp", "playgrid-4.webp": "../img/5b86337905.webp", "playgrid-5.webp": "../img/1f3ec29a83.webp", "playgrid-6.webp": "../img/573bc39fa9.webp", "playgrid-7.webp": "../img/fc91680017.webp", "playgrid-8.webp": "../img/df7311d939.webp", "playgrid-9.webp": "../img/7ca934d7c1.webp", "teachers-1.webp": "../img/882a4605ca.webp", "teachers-2.webp": "../img/88cc65d6ad.webp", "teachers-3.webp": "../img/7bec56ed88.webp", "teachers-4.webp": "../img/4ac5971920.webp", "teachers-5.webp": "../img/eab8ca927e.webp", "white-2.webp": "../img/60cf97d71b.webp", "om-r00.webp": "../img/94a1b554f1.webp", "q-wireframes.webp": "../img/263cc1121a.webp", "od-kds-expo.webp": "../img/fa766d84e8.webp", "om-r01.webp": "../img/3159306de4.webp", "av-search.webp": "../img/c1794ede12.webp", "pg-m-home.webp": "../img/65721b4e1e.webp", "od-tweb-mod.webp": "../img/ad1ca13b48.webp", "learncab-5.webp": "../img/d0d162c076.webp", "av-chat-panel.webp": "../img/f336b5db0f.webp", "learncab-1.webp": "../img/9a8a7977b6.webp", "modo-mood.webp": "../img/51c0f91adb.webp", "q-home-mid.webp": "../img/c81ab20f7d.webp", "od-tweb-port.webp": "../img/cd5d14444f.webp", "om-r16.webp": "../img/12a11a50f3.webp", "pg-players.webp": "../img/76d1484c02.webp", "om-r05.webp": "../img/58d77897b6.webp", "abb-rej.webp": "../img/4c60780ed6.webp", "od-findings.webp": "../img/c156dfab92.webp", "teachers-sk3.webp": "../img/69adbc64e6.webp", "abb-mock-tv.webp": "../img/b3849179e6.webp", "q-home.webp": "../img/b6b2821058.webp", "od-mod-2.webp": "../img/d45d4b4e32.webp", "od-kds-prep.webp": "../img/3e995ebd11.webp", "learncab-4.webp": "../img/192b29ea63.webp", "om-r04.webp": "../img/8401ed1e75.webp", "av-chat-graph.webp": "../img/5e517a4c7d.webp", "od-kds-build.webp": "../img/ee8354eabb.webp", "om-r14.webp": "../img/a6a3126503.webp", "om-r02.webp": "../img/ebbcbf80b1.webp", "om-1.webp": "../img/a1a73e97c7.webp", "om-r15.webp": "../img/d96511a760.webp", "om-r18.webp": "../img/3713562366.webp", "learncab-0.webp": "../img/cdc2642c47.webp", "pg-m-table.webp": "../img/3dbf24095e.webp", "playgrid-roles.webp": "../img/c1f4b5480a.webp", "q-logo.webp": "../img/9e714ba2b3.webp", "om-r19.webp": "../img/0f132b2fb2.webp", "pg-m-matches.webp": "../img/310c6e6934.webp", "white-0.webp": "../img/1e7acd7269.webp", "pg-mobile.webp": "../img/a07d567428.webp", "av-rating.webp": "../img/526766b88d.webp", "om-r07.webp": "../img/6314f9a81a.webp", "teachers-sk2.webp": "../img/72f1bd3db9.webp", "q-style.webp": "../img/626b360567.webp", "pg-m-upcoming.webp": "../img/7b65db96c3.webp", "om-r08.webp": "../img/4cb254b015.webp", "od-mod-3.webp": "../img/f9680620d1.webp", "om-r11.webp": "../img/75109f820c.webp", "om-r21.webp": "../img/6eca419e74.webp", "pg-m-scorecard.webp": "../img/d37c6357bd.webp", "pg-tour-bd.webp": "../img/390f9848f7.webp", "om-r09.webp": "../img/bbbae3d748.webp", "om-r17.webp": "../img/8829f2657f.webp", "avishkaar-rej.webp": "../img/635bbcf9ad.webp", "modo-4.webp": "../img/837ff74c4e.webp", "modo-3.webp": "../img/092be28b42.webp", "pg-spec-tt.webp": "../img/984be2e493.webp", "modo-2.webp": "../img/fdd18f76ce.webp", "om-r03.webp": "../img/763e870735.webp", "om-r10.webp": "../img/524d5b6456.webp", "teachers-sk1.webp": "../img/d735ffffe6.webp", "learncab-2.webp": "../img/e8165bfb94.webp", "od-mod-1.webp": "../img/c7766673ce.webp", "pg-m-stats.webp": "../img/af615633ea.webp", "white-3.webp": "../img/91ccd32412.webp", "om-3.webp": "../img/3a71bc2e51.webp", "abb-compare.webp": "../img/59fd4b85d8.webp", "pg-spec-bd.webp": "../img/276c71db1b.webp", "modo-board.webp": "../img/6d6caeaea9.webp", "pg-tour-pb.webp": "../img/b765339aa2.webp", "pg-m-live.webp": "../img/260ae9c2b0.webp", "teachers-sk4.webp": "../img/4fe65e7e20.webp", "abb-mock-laptop.webp": "../img/7d4fb1b2fc.webp", "od-tweb-land.webp": "../img/428fe4a7e9.webp", "om-2.webp": "../img/8e70091330.webp", "white-1.webp": "../img/ec8d768cbd.webp", "playgrid-draft.webp": "../img/461eb4cc96.webp", "om-r20.webp": "../img/3da7dedff2.webp", "om-r06.webp": "../img/37c5a186d6.webp", "modo-1.webp": "../img/f12aca973f.webp", "ttt-live.webp": "../img/7c80d59061.webp", "learncab-6.webp": "../img/cbd5148e47.webp", "om-r13.webp": "../img/efb59484fe.webp", "om-0.webp": "../img/fc8ac5cb9c.webp", "teachers-sk5.webp": "../img/afeab096df.webp", "om-r12.webp": "../img/7bac65a03c.webp", "q-research.webp": "../img/118a267f0a.webp", "od-research.webp": "../img/9f18c0a56f.webp", "learncab-3.webp": "../img/6698f93c9d.webp"};
+const IMGSRC=f=>IMGDATA[f]||("assets/work/"+f);
+</script>
+<script>
+/* ILLUSTRATIONS: schematic project sketches drawn in HTML/CSS (no image files).
+   M.<key>() returns HTML. To use real screenshots instead, put images in /assets and
+   return e.g. `<img src="assets/abb.png" alt="ABB dashboard" style="width:100%;border-radius:12px">`. */
+const L=w=>`<div class="ln" style="width:${w}%"></div>`;
+const br=b=>`<div class="f"><div class="bar"><i></i><i></i><i></i></div><div class="bd">${b}</div></div>`;
+const ph=b=>`<div class="f ph"><div class="notch"><i></i></div><div class="bd">${b}</div></div>`;
+const M={
+abb:()=>br(`<div class="g" style="grid-template-columns:repeat(3,1fr)">${[["1","Viewport"],["5","Weeks"],["KPI","Above fold"]].map(k=>`<div class="t"><div class="k">${k[0]}</div><div class="lab">${k[1]}</div></div>`).join('')}</div><div class="g" style="grid-template-columns:1.6fr 1fr"><div class="t"><div class="lab">Headcount by unit</div><div class="bars">${[60,82,45,90,70,55,95,66].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div><div class="t"><div class="lab">Attrition</div><svg viewBox="0 0 60 40" style="width:100%;height:54px"><polyline points="0,30 10,26 20,28 30,18 40,20 50,10 60,12" fill="none" stroke="#6B54E0" stroke-width="2.5"/></svg></div></div>`),
+kds:()=>`<div class="f dark"><div class="bd"><div class="g" style="grid-template-columns:repeat(3,1fr)">${[["T12","02:10","#1fbf6a"],["T07","08:45","#ffb020"],["T03","14:20","#ff7a45"]].map(t=>`<div class="t" style="border-top:4px solid ${t[2]}"><div style="display:flex;flex-wrap:wrap;gap:2px 6px;justify-content:space-between"><b>${t[0]}</b><b style="color:${t[2]}">${t[1]}</b></div>${L(90)}${L(70)}${L(80)}${L(50)}</div>`).join('')}</div></div></div>`,
+chat:()=>br(`<div style="justify-self:end;background:#141414;color:#fff;border-radius:9px 9px 2px 9px;padding:6px 9px;max-width:80%">How did Q3 margins change vs Q2?</div><div class="t">${L(95)}${L(88)}${L(60)}<div><span class="chip">10-Q · p.42</span><span class="chip">Earnings call</span></div><div class="lab" style="margin-top:5px">Confidence</div><div style="height:5px;border-radius:3px;background:#dfe3ee"><div style="width:82%;height:100%;border-radius:3px;background:#6B54E0"></div></div></div>`),
+table:()=>br(`<div style="display:flex;gap:4px"><span class="chip" style="background:#141414;color:#fff">Simple</span><span class="chip">Advanced</span></div>${[0,1,2,3,4].map(i=>`<div style="display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid #eceef6">${L(80)}${L(55)}<span class="chip" style="${i%2?'':'background:#e6f7ee;color:#126b3b'}">${i%2?'Review':'Live'}</span></div>`).join('')}`),
+bins:()=>ph(`<b style="font-size:11px">My bins</b><div style="columns:2;column-gap:5px">${[46,30,38,52,28,40].map((h,i)=>`<div style="height:${h}px;border-radius:6px;margin-bottom:5px;background:${["#eeeaff","#6B54E0","#f3dfc9","#d9d4ca","#B9A7FF","#eeeaff"][i]}"></div>`).join('')}</div>`),
+web:()=>br(`<div style="background:#0e1124;color:#fff;border-radius:7px;padding:10px"><b style="font-size:12px">AI that pays for itself</b><div class="ln" style="width:70%;background:#ffffff44"></div></div><div style="display:flex;gap:3px;flex-wrap:wrap">${["Aware","Evaluate","Justify","Contact"].map((s,i)=>`<span class="chip" style="${i==3?'background:#6B54E0;color:#fff':''}">${s}</span>`).join('')}</div><div class="g" style="grid-template-columns:repeat(3,1fr)">${[0,1,2].map(()=>`<div class="t">${L(80)}${L(55)}</div>`).join('')}</div>`),
+events:()=>ph(`<div style="display:flex;gap:3px"><span class="chip" style="background:#6B54E0;color:#fff">Today</span><span class="chip">Events</span></div>${[["12","Mar"],["18","Mar"],["02","Apr"]].map(d=>`<div style="display:flex;gap:6px;align-items:center" class="t"><div style="background:#fff1e2;color:#8a4508;border-radius:6px;padding:3px 5px;text-align:center;font-weight:800;line-height:1">${d[0]}<div style="font-size:7px">${d[1]}</div></div><div style="flex:1">${L(90)}${L(60)}</div></div>`).join('')}`),
+brand:()=>br(`<div style="height:62px;border-radius:7px;background:linear-gradient(120deg,#f1e7da,#d9c4a8);display:flex;align-items:flex-end;justify-content:center;gap:8px;padding-bottom:6px"><i style="width:16px;height:34px;border-radius:4px 4px 3px 3px;background:#1d1d1d"></i><i style="width:24px;height:22px;border-radius:3px;background:#6B54E0"></i><i style="width:18px;height:28px;border-radius:9px 9px 3px 3px;background:#fff"></i></div><div class="g" style="grid-template-columns:repeat(4,1fr)">${["Kitting","Awards","Fulfil","Shop"].map(s=>`<div class="t" style="text-align:center;font-weight:600">${s}</div>`).join('')}</div>`)
+};
+</script>
+<script>
+/* DIAGRAMS: explanatory visuals for the case studies, drawn in HTML so they stay sharp,
+   follow light/dark mode and can be edited as text. Used by sections with dia:"<key>" in data.js. */
+const DG={
+"abb-research":()=>`<div class="dg conv">
+  <div class="dg-row">${[["Stakeholder conversations","With the HR and operations teams, on which data they need to see first"],["Market and competitor research","How finance and operations tools present data in charts and tables"],["Three admin roles","HR, Operations and Management, each with different data priorities"]].map(x=>`<div class="dg-box"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  <div class="dg-join" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="dg-box dg-key"><b>Design input</b><span>Role-specific data priorities and admin workflows</span></div></div>`,
+
+"abb-ia":()=>`<div class="dg ba">
+  <div class="dg-side"><p class="dg-cap">Before · disconnected</p><div class="dg-split">${["KPIs","Graphs","Operations"].map(x=>`<div class="dg-box dg-dash"><b>${x}</b><span>Separate module</span></div>`).join('')}</div></div>
+  <div class="dg-arrow" aria-hidden="true">→</div>
+  <div class="dg-side"><p class="dg-cap">After · one admin viewport</p><div class="dg-bento">${[["KPIs","At a glance"],["Operational data","Visible"],["Trend graphs","Scannable"],["Key information","Together"]].map(x=>`<div class="dg-box dg-solid"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div></div>`,
+
+"abb-dataviz":()=>`<div class="dg flow">${[["Admin tasks","What admins need to compare or act on"],["Chart selection","Chart types chosen for how admins scan data"],["Density + clarity","Everything relevant visible; every element earns its place"],["Large-desktop experience","Dense, readable dashboards for admin environments"]].map((x,i,a)=>`<div class="dg-box${i==a.length-1?' dg-key':''}"><b>${x[0]}</b><span>${x[1]}</span></div>${i<a.length-1?'<div class="dg-arrow" aria-hidden="true">→</div>':''}`).join('')}</div>`,
+
+"abb-ds":()=>`<div class="dg tree">
+  <div class="dg-box dg-key dg-root"><b>ABB design system</b><span>Extended while keeping brand consistency</span></div>
+  <div class="dg-branch" aria-hidden="true"></div>
+  <div class="dg-row four">${["HR modules","Operations","Management","Product lines"].map(x=>`<div class="dg-box"><b>${x}</b><span>Shared UI patterns</span></div>`).join('')}</div></div>`,
+
+"od-products":()=>`<div class="dg prods">
+  <div class="dg-row four">${[["MWeb","Customer","Browse and order food","Discover, decide, order","Mobile-first · clear choices","#E2553A"],["TWeb","Staff","Take orders on a tablet","Take an order at the table","Fast touch · fewer steps","#3DBA6F"],["KDS","Kitchen","View incoming orders","See what needs action","Distance-readable · urgency-led","#E7B43C"],["Waitlist","Host","See table occupancy","Understand who sits where","Visual status · quick scan","#8B74F0"]].map(x=>`<div class="dg-prod" style="--pc:${x[5]}"><b>${x[0]}</b><small>${x[1]}</small><span>${x[2]}</span><em>${x[3]}</em><i>${x[4]}</i></div>`).join('')}</div>
+  <div class="dg-band">Shared design system · consistent foundations, purpose-built experiences</div></div>`,
+
+"av-flow":()=>`<div class="dg flow five">${[["Discover","Find SEC filings and earnings data"],["Filter","Narrow by company, date and document"],["Analyse","Review and compare relevant information"],["Interpret","Use AI-assisted insights with source context"],["Decide","The analyst stays in control"]].map((x,i,a)=>`<div class="dg-box${i==a.length-1?' dg-key':''}"><small>Step ${i+1}</small><b>${x[0]}</b><span>${x[1]}</span></div>${i<a.length-1?'<div class="dg-arrow" aria-hidden="true">→</div>':''}`).join('')}<p class="dg-note">The research journey the information architecture was organised around.</p></div>`,
+
+"av-trust":()=>`<div class="dg trust">
+  <div class="dg-chat"><p class="dg-cap">Research question</p><div class="dg-q">What changed in the latest earnings report?</div>
+    <p class="dg-cap">AI-generated response</p><div class="dg-a"><span>A concise answer with the key finding…</span><div class="dg-meta"><span class="dg-chip">Source: linked filing</span><span class="dg-chip">Confidence shown</span></div></div></div>
+  <ol class="dg-layers"><li><b>Source citations</b></li><li><b>Confidence and uncertainty</b></li><li><b>Clear error states</b></li><li><b>The analyst remains in control</b></li></ol>
+  <p class="dg-note">Illustrative pattern of the trust layers. The product's real filings and chat screen follows.</p></div>`,
+
+"av-system":()=>`<div class="dg flow">${[["Tokens","Colour · type · spacing"],["Components","Tables · charts · forms"],["States","Success · warning · error"],["Patterns","Navigation · disclosure · feedback"]].map((x,i,a)=>`<div class="dg-box${i==a.length-1?' dg-key':''}"><b>${x[0]}</b><span>${x[1]}</span></div>${i<a.length-1?'<div class="dg-arrow" aria-hidden="true">→</div>':''}`).join('')}<p class="dg-note">Consistent patterns help the product scale as new workflows and features are added.</p></div>`
+};
+</script>
+<script>
+/* APP: page rendering, routing (#home, #work, #about, #contact, #work-<id>),
+   work filters, case-study pages, light/dark theme switch, local clock.
+   Edit ORDER / FEATURED / TAG below to change ordering, home features and filters. */
+{
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+
+/* ---- settings ---- */
+const ORDER=["abb","avishkaar","onedine","teachers-table","playgrid","modo","quantilus","om-sanatani","whitestone","learncab"];
+const FEATURED=["abb","avishkaar","onedine","teachers-table","playgrid"]; // shown as large images on Home; the rest are listed under More projects
+const TAG={abb:["Enterprise"],quantilus:["Enterprise","AI"],avishkaar:["AI","Fintech"],modo:["AI","Enterprise"],onedine:["Consumer"],"om-sanatani":["Consumer"],"teachers-table":["EdTech"],whitestone:["Brand & web"],learncab:["EdTech"],playgrid:["Sports","Consumer"]};
+const CATS=["All","Enterprise","AI","Fintech","Consumer","EdTech","Sports","Brand & web"];
+const IMGDIR="";
+
+const order=ORDER.map(id=>P.find(p=>p.id==id));
+const byId=id=>P.find(p=>p.id==id);
+/* cover: real screen if the project has images (IMG in data.js), otherwise the sketch */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cover=(p,extra='')=>{const im=IMG[p.id];if(!im)return `<div class="stage ${extra}"><div class="inner">${M[p.m]()}</div></div>`;const c=im[p.cover||0];
+  return `<div class="stage img ${c[2]=='t'?'tall':''} ${extra}"><div class="inner"><img src="${IMGSRC(c[0])}" alt="${esc(p.n+': '+c[1])}" loading="lazy" decoding="async"></div></div>`};
+const plate=(p,cls)=>`<a class="proj ${cls}" href="#work-${p.id}" data-id="${p.id}">${cover(p)}<div class="cap"><span class="nm">${p.n}</span><span class="ds">${p.tag}</span><span class="yr">${p.year}</span></div></a>`;
+
+/* ---- home ---- */
+$('featured').innerHTML=FEATURED.map(id=>{const p=byId(id),c=p.card||{};return `<a class="frow" href="#work-${p.id}" data-id="${p.id}">${cover(p)}<div class="ftx"><p class="flab">${p.n} · ${c.label||p.ind}</p><h3>${c.title||p.tag}</h3><p class="fdesc">${c.desc||''}</p><p class="fmeta"><span>Role: ${p.role||'UX Lead'}</span><span>Duration: ${p.dur}</span></p><span class="ul">Read case study</span></div></a>`}).join('');
+$('index').innerHTML=order.filter(p=>!FEATURED.includes(p.id)).sort((a,b)=>parseInt(String(b.year).slice(-4))-parseInt(String(a.year).slice(-4))).map(p=>`<a class="row" href="#work-${p.id}" data-id="${p.id}"><span class="y">${p.year||"—"}</span><span class="nm">${p.n}</span><span class="ds">${p.ind}</span><span class="rl">${p.cat}</span><span class="ar" aria-hidden="true">↗</span></a>`).join('');
+
+/* ---- image layout: every row fills the text column edge to edge; tall pages show at full height, no scroll frames ---- */
+/* project names always on one line: shrink the type until it fits */
+const fitTitles=root=>{(root||document).querySelectorAll('.chg h1,.next .nn').forEach(el=>{el.style.whiteSpace='nowrap';el.style.removeProperty('font-size');el.style.display='block';let f=parseFloat(getComputedStyle(el).fontSize);const box=el.parentElement.clientWidth;while(f>20&&el.scrollWidth>box){f-=2;el.style.setProperty('font-size',f+'px','important')}})};
+addEventListener('resize',()=>fitTitles(document.getElementById('v-case')));
+const alignShots=root=>{fitTitles(root);document.fonts&&document.fonts.ready.then(()=>fitTitles(root));
+  const ready=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})});
+  const FH=()=>innerWidth<=760?560:760;
+  const frame=(f,cap=true)=>{f.classList.add('al-frame');const c=f.querySelector('figcaption');if(cap&&c&&!c.dataset.fr){c.dataset.fr=1;c.insertAdjacentHTML('beforeend',' <span class="al-hint">· scroll inside to see the full page</span>')}};
+  const hero=root.querySelector('.chd .stage.xl');
+  if(hero){const im=hero.querySelector('img');if(im)ready(im).then(()=>{if(im.naturalHeight/im.naturalWidth>1.6)hero.classList.add('al-tall');else if(im.naturalWidth<900){hero.style.maxWidth=im.naturalWidth+'px';hero.style.marginLeft='auto';hero.style.marginRight='auto'}})}
+  root.querySelectorAll('.sgrid,.gal,.kba').forEach(C=>{
+    if(C.dataset.al)return;C.dataset.al=1;
+    const figs=[...C.querySelectorAll('figure.shot')];if(!figs.length)return;
+    figs.forEach(f=>f.classList.remove('xtra'));
+    const more=C.parentNode&&C.parentNode.querySelector(':scope>.more');if(more)more.remove();
+    const ims=figs.map(f=>f.querySelector('img'));
+    ims.forEach(i=>i.loading='eager');
+    Promise.all(ims.map(ready)).then(()=>{
+      const W=C.clientWidth||1240,H=W>700?470:W*1.1;
+      const info=figs.map((f,i)=>{const w=ims[i].naturalWidth||1600,h=ims[i].naturalHeight||1000;const fc=f.querySelector('figcaption');let g=null;if(fc){const m=fc.innerHTML.match(/^\s*\{([^}]+)\}\s*/);if(m){g=m[1];fc.innerHTML=fc.innerHTML.slice(m[0].length)}}const im0=ims[i];if(im0&&im0.alt)im0.alt=im0.alt.replace(/^\s*\{[^}]+\}\s*/,'');return{f,w,h,g,ar:w/h,mob:f.classList.contains('s-m')||f.classList.contains('s-p')||(f.classList.contains('s-c')&&w/h<1.3),d:f.classList.contains('s-d')}});
+      info.forEach(x=>{x.f.classList.remove('al-nat','s-d');x.f.querySelector('.sf').style.aspectRatio=''});
+      if(C.classList.contains('kba')){
+        C.classList.add('al-kba');
+        info.forEach(x=>{const d=x.f.parentElement;d.style.flex=''});
+        return}
+      C.classList.add('al-col');
+      const rows=[];let mob=null;
+      info.forEach(x=>{
+        if(x.mob){if(!mob||mob.g!==x.g){mob={t:'m',items:[],g:x.g,lbl:x.g};rows.push(mob)}mob.items.push(x);return}
+        mob=null;rows.push({t:'f',items:[x]});
+      });
+      /* device screens (phones, portrait tablets, stories): side by side on a soft panel, at a normal size */
+      const mx=W>700?6:2;for(let i=rows.length-1;i>=0;i--){const r=rows[i];if(r.t!='m'||r.items.length<=mx)continue;const k=Math.ceil(r.items.length/mx),per=Math.ceil(r.items.length/k),parts=[];for(let j=0;j<r.items.length;j+=per)parts.push({t:'m',items:r.items.slice(j,j+per),g:r.g,lbl:j?null:r.lbl});rows.splice(i,1,...parts)}
+      let phH=0;
+      rows.forEach(r=>{
+        const d=document.createElement('div');d.className=r.t=='m'?'al-row al-m':'al-row';
+        r.items.forEach(x=>{x.f.style.setProperty('--ar','100');d.appendChild(x.f)});
+        if(r.t=='m'){d.classList.add('al-dev');const pad=W>700?48:16,gap=W>700?40:12,e=r.items.map(x=>Math.max(x.ar,0.46)),H=Math.min(W>700?360:440,(W-2*pad-gap*(r.items.length-1))/e.reduce((a,b)=>a+b,0));r.items.forEach((x,k)=>{x.f.style.width=Math.floor(H*e[k])+'px';const sf=x.f.querySelector('.sf');sf.style.height=Math.round(H)+'px'})}
+        if(r.lbl){const L=document.createElement('div');L.className='al-row al-glbl';L.textContent=r.lbl;C.appendChild(L)}
+        C.appendChild(d);
+      });
+      [...C.children].forEach(ch=>{if(!ch.classList.contains('al-row')&&!ch.classList.contains('al-ph'))ch.remove()});
+    });
+  });
+};
+
+const STORY={"quantilus": ["Quantilus had no website, so I designed one from scratch to present its AI and big data services.", "Before wireframing, I audited competitor websites to see how others position their AI services.", "I explored the logo in different colours, built a style guide, and designed the final homepage through to build."], "modo": ["The client's functional screens had never been designed, so the brief was a full redesign, starting from a moodboard and style guide.", "I started fresh with moodboards and a style guide, then redesigned the screens, tables and graphs on top of them.", "A new visual language and redesigned data tables and charts, backed by a component library and annotated handoff."], "om-sanatani": ["Users, many on low-end Android phones with patchy internet, struggled to find content that was sorted by category.", "People use this content at moments in their day, so I organised it around daily ritual, events, discovery and community.", "Lightweight, mobile-first screens built for low-end phones, community features inside the content, and temple and camp information in one place."], "whitestone": ["Visitors couldn't quickly understand the many services, and the look didn't match the premium brand.", "In a two-week project, I started with a UX audit, then set a bold but professional direction with moodboards.", "A style guide and UI kit, an image-led homepage, and clear service sections leading to an inquiry."]};
+/* ---- work ---- */
+let cur="All";
+const drawWork=()=>{
+  $('filters').innerHTML=CATS.filter(c=>c=="All"||order.some(p=>MAIN.includes(p.id)&&TAG[p.id].includes(c))).map(c=>{const mo=order.filter(p=>MAIN.includes(p.id));const n=c=="All"?mo.length:mo.filter(p=>TAG[p.id].includes(c)).length;return `<button type="button" class="${c==cur?'on':''}" data-c="${c}" aria-pressed="${c==cur}">${c}<sup>${n}</sup></button>`}).join('');
+  const list=order.filter(p=>MAIN.includes(p.id)&&(cur=="All"||TAG[p.id].includes(cur)));
+  $('wgrid').innerHTML=(list.length?list.map(p=>plate(p,'half')).join(''):`<p class="empty">No projects in this category.</p>`);$('morework').innerHTML=order.filter(p=>!MAIN.includes(p.id)).map(p=>`<a class="row" href="#work-${p.id}" data-id="${p.id}"><span class="y">${p.year||"—"}</span><span class="nm">${p.n}</span><span class="ds">${p.ind}</span><span class="rl">${p.cat}</span><span class="ar" aria-hidden="true">↗</span></a>`).join('');
+  $('filters').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.c;drawWork()}));
+};
+drawWork();
+
+/* ---- about ---- */
+if($('svc'))$('svc').innerHTML=S.map(s=>`<div><h3>${s[1]}</h3><ul>${s[2].slice(0,2).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+if($('steps'))$('steps').innerHTML=ST.map((s,i)=>`<div><span class="n">Step ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+/* ---- case study ---- */
+const ul=a=>`<ul>${a.slice(0,2).map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const two=t=>(t.match(/[^.!?]+[.!?]+(\s|$)/g)||[t]).slice(0,2).join('').trim();
+const renderCase=p=>{
+  const i=order.indexOf(p),nx=order[(i+1)%order.length];
+  const meta=[["Client",p.client],["Year",p.year],["Role",p.role||"UX Lead"],["Duration",p.dur],["Scope",p.scope],["Industry",p.ind],["Website",p.site?`<a href="${p.site}" target="_blank" rel="noopener">${p.site.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")} ↗</a>`:null]].filter(m=>m[1]);
+  const shots=IMG[p.id]||[];
+  /* a figure that opens the lightbox at its position in the project's image list */
+  const fig=k=>{const s=shots[k];if(!s)return'';return `<figure class="shot s-${s[2]}"><button type="button" data-k="${k}" aria-label="Open larger: ${esc(s[1])}"><div class="sf"><img src="${IMGSRC(s[0])}" alt="${esc(s[1])}" loading="lazy" decoding="async"></div></button><figcaption>${s[1]}</figcaption></figure>`};
+  const figs=ks=>ks&&ks.length?`<div class="sgrid n${Math.min(ks.length,4)}">${ks.map(fig).join('')}</div>`:'';
+  const sec=(x)=>`<section class="blk"><h2 class="lbl">${x.h}</h2><div class="ct">${x.note?`<p class="note">${x.note}</p>`:''}${x.groups?`<div class="fl">${x.groups.map(g=>`<div><b>${g[0]}</b><p>${g[1]}</p></div>`).join('')}</div>`:''}${x.items?ul(x.items):''}${x.dia&&DG[x.dia]?DG[x.dia]():''}</div>${figs((x.shots||[]).filter(k=>!(KEY[p.id]&&[KEY[p.id].a,KEY[p.id].b].includes(k))))}</section>`;
+  const problem=p.prob?`<section class="blk"><h2 class="lbl">Problem</h2><div class="ct">${p.prob.intro?`<p>${p.prob.intro}</p>`:''}${ul(p.prob.items)}${p.prob.brief?`<p class="brief">${p.prob.brief}</p>`:''}</div></section>`:'';
+  const hard=p.chal?`<section class="blk"><h2 class="lbl">Hardest part</h2><div class="ct">${p.list?`<h3>Challenges</h3>${ul(p.list)}<h3>Above all</h3>`:''}${p.chal.slice(0,1).map(c=>`<p>${MAIN.includes(p.id)?two(c):c}</p>`).join('')}</div></section>`:'';
+  const outcome=p.out?`<section class="blk"><h2 class="lbl">Outcome</h2><div class="ct">${p.out.slice(0,2).map(o=>`<div class="orow"><b>${o[0]}</b><p>${o[1]}</p></div>`).join('')}</div></section>`:'';
+  /* older format: "What I did" groups plus a screens gallery */
+  const solOld=p.sol?`<section class="blk"><h2 class="lbl">What I did</h2><div class="ct${p.sol.length>1?' sol':''}">${p.sol.map(g=>`<div>${p.sol.length>1?`<h3>${g[0]}</h3>`:''}${ul(g[1])}</div>`).join('')}</div>${p.feats?`<div class="ct"><h3>Key UX solutions</h3><div class="fl">${p.feats.slice(0,3).map(f=>`<div><b>${f[0]}</b><p>${f[1]}</p></div>`).join('')}</div></div>`:''}</section>`:'';
+  const K=KEY[p.id];
+  const keyb=K&&K.a!=null?`<section class="wrap keyd"><div class="kba ${K.b!=null?'two':''}">${K.b!=null?`<div><p class="lbl">${K.lb||"Before"}</p>${fig(K.b)}</div>`:''}<div>${K.b!=null?`<p class="lbl">${K.la||"After"}</p>`:''}${fig(K.a)}</div></div></section>`:'';
+  const ci=p.cover||0;
+  const used=new Set([...((p.pre&&p.pre.shots)||[]),...(K?[K.a,K.b].filter(x=>x!=null):[])]);const rest=shots.map((s,k)=>k).filter(k=>(k!=ci||(shots[ci]&&shots[ci][2]=='t'))&&!used.has(k));
+  const gallery=!p.secs&&rest.length?`<section class="blk wide"><h2 class="lbl">Screens</h2><div class="gal">${rest.map((k,j)=>fig(k).replace('class="shot ',`class="shot ${j>5?'xtra ':''}`)).join('')}</div>${rest.length>6?`<button class="more" type="button" id="gmore">Show all ${rest.length} screens</button>`:''}</section>`:'';
+  $('v-case').innerHTML=`
+  <section class="wrap chd"><a class="back" href="#work">← All work</a>
+    <div class="chg"><div><h1>${p.n}</h1><p class="tg">${p.tag}</p></div></div>
+    <div class="ix"><div class="kt">${STORY[p.id]?`<p class="lbl">Problem</p><p>${STORY[p.id][0]}</p><p class="lbl">My thinking</p><p>${STORY[p.id][1]}</p><p class="lbl">Solution</p><p>${STORY[p.id][2]}</p>`:K?`<p class="lbl">Problem</p><p>${K.problem}</p><p class="lbl">My thinking</p><p>${K.thinking}</p><p class="lbl">Solution</p><p class="say">${K.decision}</p><p>${K.why}</p>`:`<p class="lbl">Overview</p><p>${p.lead}</p>${p.prob?`<p class="lbl">Problem</p>${p.prob.intro?`<p>${p.prob.intro}</p>`:''}${ul(p.prob.items)}`:''}`}</div>
+    <dl class="meta">${meta.map(m=>`<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl></div>
+    ${cover(p,"xl")}
+    ${p.stats?`<div class="res">${p.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`:''}
+  </section>
+  ${keyb}
+  <div class="wrap cs">
+    ${(K||STORY[p.id])?`<section class="blk"><h2 class="lbl">Overview</h2><div class="ct"><p class="lead">${p.id=="avishkaar"?"Avishkaar is a B2B financial intelligence platform for investment managers and analysts, bringing insights from SEC filings, earnings reports and market data into their research workflows. With no existing product or design system to build on, I helped shape the experience from the ground up, including the AI chatbot at its core.":MAIN.includes(p.id)?two(p.lead):p.lead}</p></div></section>`:""}
+    ${p.pre?sec(p.pre):''}
+    
+    ${p.secs?p.secs.map((x,j)=>(j<2||(p.id=="avishkaar"&&j==2))?sec(x):(x.shots&&x.shots.filter(k=>!used.has(k)).length?`<section class="blk"><h2 class="lbl">${x.h}</h2>${figs(x.shots.filter(k=>!used.has(k)))}</section>`:'')).join(''):solOld}
+    ${gallery}
+    ${K?'':hard}
+    ${outcome}
+    <a class="next" href="#work-${nx.id}"><div class="nrow"><span class="lbl">Next project</span><span class="lbl">${nx.ind}</span></div><div class="nrow"><span class="nn">${nx.n} →</span></div>${cover(nx)}</a>
+  </div>`;
+  $('v-case').querySelectorAll('.shot button').forEach(b=>b.addEventListener('click',()=>openLb(shots,+b.dataset.k)));alignShots($('v-case'));
+  const gm=$('gmore');if(gm)gm.addEventListener('click',()=>{$('v-case').querySelector('.gal').classList.add('all');gm.remove()});
+};
+
+/* ---- lightbox for project screens ---- */
+const lb=$('lb'),lbimg=$('lbimg'),lbcap=$('lbcap');let lbList=[],lbK=0,lbFrom=null;
+const showLb=()=>{const s=lbList[lbK];lbimg.src=IMGSRC(s[0]);lbimg.alt=s[1];lbcap.textContent=`${s[1]}  ·  ${lbK+1} / ${lbList.length}`;lb.querySelector('.lbsc').scrollTop=0};
+const openLb=(list,k)=>{lbList=list;lbK=k;lbFrom=document.activeElement;showLb();lb.hidden=false;document.body.style.overflow='hidden';$('lbclose').focus()};
+const closeLb=()=>{lb.hidden=true;document.body.style.overflow='';lbFrom&&lbFrom.focus()};
+const stepLb=d=>{lbK=(lbK+d+lbList.length)%lbList.length;showLb()};
+$('lbclose').addEventListener('click',closeLb);$('lbprev').addEventListener('click',()=>stepLb(-1));$('lbnext').addEventListener('click',()=>stepLb(1));
+lb.addEventListener('click',e=>{if(e.target==lb)closeLb()});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key=='Escape')closeLb();if(e.key=='ArrowRight')stepLb(1);if(e.key=='ArrowLeft')stepLb(-1)});
+
+/* ---- mobile menu (header stays visible; the Menu button toggles) ---- */
+const menu=$('menu'),mo=$('mopen');
+const setMenu=o=>{menu.classList.toggle('open',o);mo.setAttribute('aria-expanded',o);mo.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':''};
+
+/* ---- header: current page has a solid violet tab; a soft tint slides under the hovered tab (text colour never changes, so it stays readable) ---- */
+const ind=$('ind'),navEl=$('nav');
+const placeInd=a=>{if(!a||a.classList.contains('on')||!a.offsetWidth){ind.classList.remove('on');return}ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px';ind.classList.add('on')};
+const moveInd=()=>ind.classList.remove('on');
+navEl.querySelectorAll('a').forEach(a=>{a.addEventListener('mouseenter',()=>placeInd(a));a.addEventListener('focus',()=>placeInd(a))});
+navEl.addEventListener('mouseleave',moveInd);navEl.addEventListener('focusout',moveInd);
+addEventListener('resize',moveInd);
+const hdrEl=$('hdr');addEventListener('scroll',()=>hdrEl.classList.toggle('sc',scrollY>12),{passive:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
+
+/* ---- router ---- */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const VIEWS=["home","work","about","contact"];
+const navs=[...document.querySelectorAll('#nav a')];
+const render=()=>{
+  const h=location.hash.slice(1)||"home";
+  if(h=="top"){scrollTo({top:0});return}
+  const p=h.startsWith('work-')&&byId(h.slice(5));
+  const v=p?"case":VIEWS.includes(h)?h:"home";
+  if(p)renderCase(p);
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));
+  navs.forEach(a=>a.classList.toggle('on',a.dataset.p==(v=="case"?"work":v)));moveInd();
+  document.body.classList.toggle('no-cta',v=="contact");
+  const nm=p?`Work <b>/ ${p.n}</b>`:v=='home'?'<b>Home</b>':`<b>${v[0].toUpperCase()+v.slice(1)}</b>`;
+  $('crumb').innerHTML=nm;
+  menu.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')=='#'+(v=='case'?'work':v)));setMenu(false);
+  document.title=(p?p.n+" · ":v=="home"?"":v[0].toUpperCase()+v.slice(1)+" · ")+"Mahe Jabeen";
+  scrollTo(0,0);
+};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('hashchange',()=>{if(location.hash=="#top"){history.replaceState(null,"",location.pathname+location.search);scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+  if(reduce||!document.startViewTransition){render();return}document.startViewTransition(render)});
+render();
+
+/* ---- mobile menu ---- */
+mo.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key=='Escape')setMenu(false)});
+
+/* ---- copy email ---- */
+document.querySelectorAll('.copy').forEach(b=>{const t=b.textContent;b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied'}catch(e){b.textContent='Select the address to copy'}setTimeout(()=>b.textContent=t,1800)})});
+
+/* ---- hero scroll cue: smooth scroll to Selected work ---- */
+document.querySelectorAll('.scrolllink').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();$('featured-work').scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+
+/* ---- back to top (keeps the current page) ---- */
+$('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+/* ---- local clock (IST) ---- */
+const tick=()=>{let t='';try{t=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}catch(e){}document.querySelectorAll('[data-clock]').forEach(c=>c.textContent=t)};
+tick();setInterval(tick,20000);
+
+/* ---- theme: follows the device, remembers the visitor's choice ---- */
+const tb=$('tgl');
+let saved=null;try{saved=localStorage.getItem('mj-theme')}catch(e){}
+const sys=()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+const apply=t=>{root.dataset.mode=t;root.style.colorScheme=t;tb.setAttribute('aria-label',t=='dark'?'Switch to light mode':'Switch to dark mode')};
+apply(saved||(root.dataset.theme=='dark'||root.dataset.theme=='light'?root.dataset.theme:sys()));
+tb.addEventListener('click',()=>{
+  const n=root.dataset.mode=='dark'?'light':'dark';try{localStorage.setItem('mj-theme',n)}catch(e){}
+  if(!document.startViewTransition||reduce){apply(n);return}
+  const r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  root.classList.add('tvt');const t=document.startViewTransition(()=>apply(n));
+  t.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+  t.finished.finally(()=>root.classList.remove('tvt'));
+});
+}
+</script>
+<script>
+/* MOTION: statement reveal, scroll reveals, number counters, index hover preview,
+   reading progress bar.
+   Safe to remove: the site works without this file. */
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* split the home statement into words (keeps <mark> and <em>) */
+const st=document.querySelector('.stmt');
+if(st&&!RM){let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=w;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(st)}
+
+/* count numbers up, e.g. "68 → 91", "3.6 → 4.4", "40%" */
+const count=el=>{if(RM||el.dataset.done)return;el.dataset.done=1;const src=el.textContent,nums=[];const tpl=src.replace(/\d+(\.\d+)?/g,m=>{nums.push(m);return '\u0000'});if(!nums.length)return;let t0=0;const D=1400;
+  const step=t=>{if(!t0)t0=t;const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);let i=0;el.textContent=tpl.replace(/\u0000/g,()=>{const n=nums[i++],d=(n.split('.')[1]||'').length;return (parseFloat(n)*e).toFixed(d)});if(k<1)requestAnimationFrame(step);else el.textContent=src};requestAnimationFrame(step);setTimeout(()=>{el.textContent=src},D+400)};
+
+/* reveal on scroll */
+const SEL='.frow,.proof>div,.hw>div,.dg,.sgrid,.shot,.lrow,.proj,.row,.clients .names,.two>*,.big,.pintro,.tabs,.ab>*,.blk,.cg>div,.chg>*,.stage.xl,.res>div,.next,.fcta';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);const b=el.matches('.res>div,.proof>div')&&el.querySelector('b');if(b)count(b)}),{rootMargin:'0px 0px -6% 0px',threshold:.06});
+const enhance=()=>document.querySelectorAll(SEL).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;if(RM){el.classList.add('in');return}el.classList.add('rv');const sib=[...el.parentElement.children].filter(x=>x.matches(SEL));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*80+'ms';io.observe(el)});
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;enhance()})}).observe(document.body,{childList:true,subtree:true});
+enhance();
+
+/* work filter: re-animate cards */
+const wg=document.getElementById('wgrid');
+if(wg&&!RM)new MutationObserver(()=>wg.querySelectorAll('.proj').forEach((c,i)=>{c.style.setProperty('--i',i);c.classList.remove('rv');c.classList.add('in','pop')})).observe(wg,{childList:true});
+
+/* reading progress bar (header always stays visible) */
+const hdr=document.querySelector('.hdr'),prog=document.createElement('div');prog.id='prog';document.body.append(prog);let last=0,tk=0;
+addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?y/max:0})`;last=y})},{passive:true});
+
+if(fine&&!RM){
+  /* index preview that follows the cursor */
+  const pv=document.createElement('div');pv.id='pv';pv.setAttribute('aria-hidden','true');document.body.append(pv);
+  let tx=innerWidth/2,ty=innerHeight/2,px=tx,py=ty,shown=null;
+  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;const t=e.target.closest?e.target:null;
+    const row=t&&t.closest('.row');
+    if(row){const id=row.dataset.id;if(shown!=id){shown=id;const p=P.find(x=>x.id==id);const im=IMG[p.id];pv.innerHTML=im?`<div class="stage img"><div class="inner"><img src="${IMGSRC(im[0][0])}" alt=""></div></div>`:`<div class="stage"><div class="inner">${M[p.m]()}</div></div>`}pv.classList.add('on')}else{pv.classList.remove('on');shown=null}
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>pv.classList.remove('on'));
+  addEventListener('hashchange',()=>pv.classList.remove('on'));
+  const loop=()=>{px+=(tx-px)*.12;py+=(ty-py)*.12;pv.style.left=px+'px';pv.style.top=py+'px';requestAnimationFrame(loop)};loop();
+}
+}
+</script>
+</body>
+</html>
